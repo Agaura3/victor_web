@@ -1,0 +1,88 @@
+@import '../../../styles/variables';
+
+.register-container {
+  min-height: 100vh;
+  background: $dblue;
+  color: $lbeige;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.register-header {
+  margin-top: 3rem;
+  .greeting {
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: 5%;
+    color: $dbeige;
+    font-weight: 500;
+  }
+  .datetime {
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 0;
+    color: #fff;
+    opacity: 1;
+  }
+}
+
+.logo-section {
+  margin-top: 5rem;
+  .logo {
+    width: 488px;
+    height: 488px;
+    background-repeat: no-repeat;
+  }
+}
+
+.welcome {
+  font-size: 64px;
+  line-height: normal;
+  letter-spacing: 1.8px;
+  color: #fff;
+  margin-top: -6rem;
+  .brand-highlight {
+    color: $dbeige;
+    font-size: 76px;
+    line-height: normal;
+    letter-spacing: 1.8px;
+  }
+}
+
+.book-btn {
+  background: $dbeige;
+  color: $dblue;
+  border: none;
+  border-radius: 40px;
+  padding: 0.7rem 2rem;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 1.8px;
+  margin-top: 4rem;
+  cursor: pointer;
+  width: 368px;
+  height: 74px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+  &:hover {
+    background: $lbeige;
+  }
+}
+
+.background-pattern {
+  width: 120%;
+  height: 120%;
+  background: url('/assets/pattern.svg') center no-repeat;
+  background-size: 100%;
+  position: absolute;
+  transform: scaleY(-1);
+  bottom: -575px;
+  z-index: -1;
+}
