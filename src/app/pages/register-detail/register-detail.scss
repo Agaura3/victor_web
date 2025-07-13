@@ -1,0 +1,200 @@
+@import '../../../styles/variables';
+
+.register-detail-container {
+  min-height: 100vh;
+  background: #fff;
+  color: #002b5c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.logo-section {
+  margin-top: -90px;
+  .logo {
+    width: 338px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.form-title {
+  margin-top: -110px;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 600;
+  color: $dblue;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+form {
+  width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+label {
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  border: none;
+  border-radius: 21px;
+  padding: 0.8rem 1rem;
+  font-size: 24px;
+  background: #D9D9D9;
+  height: 55px;
+  margin-top: 0.2rem;
+  color: #000;
+  font-weight: 600;
+  line-height: normal;
+}
+
+input:focus {
+  outline: 2px solid #003366;
+}
+
+.name-fields {
+  display: flex;
+  gap: 1rem;
+  input[type="text"] {
+    width: 267px;
+  }
+}
+
+.purpose-section {
+  margin-top: 0.5rem;
+  .purpose-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #000;
+  }
+  .purpose-options {
+    display: flex;
+    gap: 0.5rem;
+    button {
+      background: #e9eef6;
+      color: #002b5c;
+      border: none;
+      border-radius: 20px;
+      padding: 0.5rem 1.2rem;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      &.selected {
+        background: $dblue;
+        color: #fff;
+      }
+    }
+  }
+}
+
+.photo-section {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 0.5rem;
+  .photo-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e9eef6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  .photo-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: #002b5c;
+  }
+  .photo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    .upload-btn {
+      color: #002b5c;
+      background: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .capture-btn {
+      background: #fff;
+      color: #002b5c;
+      border: 1px solid #002b5c;
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      .camera-icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+  .photo-hint {
+    font-size: 0.9rem;
+    color: #888;
+    margin-left: 0.5rem;
+  }
+}
+
+.next-btn {
+  background: #002b5c;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 0.7rem 2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+  &:hover {
+    background: #003366;
+  }
+}
+
+.background-pattern {
+  background: url('/assets/infiniti.svg') center no-repeat;
+  background-size: 100%;
+  position: absolute;
+  bottom: -300px;
+  right: -300px;
+  z-index: -1;
+  width: 721.985px;
+  height: 721.985px;
+  flex-shrink: 0;
+  aspect-ratio: 721.98/721.98;
+} 

@@ -1,0 +1,54 @@
+<div class="register-detail-container">
+  <div class="logo-section">
+    <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+  </div>
+  <h1 class="form-title">Enter Details</h1>
+  <form (ngSubmit)="onNext()" autocomplete="off">
+    <label>Phone Number
+      <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" required />
+    </label>
+    <div class="name-fields">
+      <label>First name
+        <input type="text" [(ngModel)]="firstName" name="firstName" placeholder="First name" required />
+      </label>
+      <label>Last name
+        <input type="text" [(ngModel)]="lastName" name="lastName" placeholder="Last name" required />
+      </label>
+    </div>
+    <label>Email
+      <input type="email" [(ngModel)]="email" name="email" placeholder="Type here" required />
+    </label>
+    <label>Company/Location
+      <input type="text" [(ngModel)]="company" name="company" placeholder="Type here" />
+    </label>
+    <label>Person To Meet
+      <input type="text" [(ngModel)]="personToMeet" name="personToMeet" placeholder="Type here" />
+    </label>
+    <div class="purpose-section">
+      <div class="purpose-label">Purpose Of Visit</div>
+      <div class="purpose-options">
+        <button type="button" *ngFor="let p of purposes" [class.selected]="purposeOfVisit === p.value" (click)="onPurposeSelect(p.value)">{{ p.label }}</button>
+      </div>
+    </div>
+    <div class="photo-section">
+      <div class="photo-preview" *ngIf="photo; else emptyPhoto">
+        <img [src]="photo" alt="Uploaded Photo" />
+      </div>
+      <ng-template #emptyPhoto>
+        <div class="photo-placeholder"></div>
+      </ng-template>
+      <div class="photo-actions">
+        <label class="upload-btn">
+          <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
+          Upload photo
+        </label>
+        <button type="button" class="capture-btn" (click)="onCapturePhoto()">
+          <span class="camera-icon">📷</span> Capture photo
+        </button>
+      </div>
+      <div class="photo-hint">Photo ( upload your photo / gov Id )</div>
+    </div>
+    <button type="submit" class="next-btn">Next</button>
+  </form>
+  <div class="background-pattern"></div>
+</div> 
