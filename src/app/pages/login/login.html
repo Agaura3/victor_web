@@ -1,0 +1,16 @@
+<div class="login-container">
+  <img src="../../assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+  <div class="avatar-wrapper">
+    <img src="../../assets/avatar.svg" alt="User Avatar" class="avatar" />
+  </div>
+  <h2>Enter Details</h2>
+  <form (submit)="onSubmit($event)">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="email" placeholder="Your Email" [(ngModel)]="email" required />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Your Password" [(ngModel)]="password" required />
+    <div *ngIf="errorMsg != ''" class="error-message">{{ errorMsg }}</div>
+    <button type="submit" [disabled]="loading">Sign In</button>
+  </form>
+  <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
+</div> 

@@ -1,0 +1,103 @@
+@import '../../../styles/variables';
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: $page-background;
+  position: relative;
+}
+
+.logo {
+  width: 280px;
+  margin: 32px;
+  margin: 110px 0 70px 0;
+}
+
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+  img {
+    background: #F1F1F1;
+  }
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 12px;
+}
+
+h2 {
+  color: #004181;
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  text-align: center;
+  line-height: normal;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 352px;
+  max-width: 90vw;
+  gap: 18px;
+  align-items: center;
+}
+
+form label {
+  align-self: flex-start;
+}
+
+label {
+  font-size: 26px;
+  color: #000;
+  font-weight: 400;
+}
+
+input {
+  font-weight: 400;
+  height: 56px;
+  padding: 17px 24px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 74px;
+  border: 0.5px solid #000;
+  background: $tertiary-2;
+}
+
+button[type="submit"] {
+  width: 205px;
+  height: 48px;
+  padding: 13px 68px;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  margin-top: 25px;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  border-radius: 24px;
+  background: $dblue;
+  color: #fff;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: #003366;
+}
+
+.bottom-right-img {
+  position: fixed;
+  right: -220px;
+  bottom: -132px;
+  width: 580px;
+} 

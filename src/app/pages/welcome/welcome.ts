@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-register',
+  selector: 'app-welcome',
   imports: [],
-  templateUrl: './register.html',
-  styleUrl: './register.scss'
+  templateUrl: './welcome.html',
+  styleUrl: './welcome.scss'
 })
-export class RegisterComponent {
+export class WelcomeComponent {
   greeting: string;
   dateTime: string;
 
