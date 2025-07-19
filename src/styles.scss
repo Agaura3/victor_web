@@ -5,3 +5,10 @@ html, body {
   font-family: 'Montserrat', sans-serif;
 }
 /* You can add global styles to this file, and also import other style files */
+
+.bottom-right-img {
+  position: fixed;
+  right: -220px;
+  bottom: -132px;
+  width: 580px;
+}

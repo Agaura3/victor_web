@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-register-detail',
+  selector: 'app-register',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './register-detail.html',
-  styleUrl: './register-detail.scss'
+  templateUrl: './register.html',
+  styleUrl: './register.scss'
 })
-export class RegisterDetailComponent {
+export class RegisterComponent {
   // Form fields
   phoneNumber = '';
   firstName = '';
@@ -23,7 +23,7 @@ export class RegisterDetailComponent {
   purposes = [
     { label: 'Meeting', value: 'Meeting' },
     { label: 'Interview', value: 'Interview' },
-    { label: 'Repair/Maintenance', value: 'Repair/Maintenance' },
+    { label: 'Repair & Maintenance', value: 'Repair/Maintenance' },
     { label: 'Others', value: 'Others' }
   ];
 

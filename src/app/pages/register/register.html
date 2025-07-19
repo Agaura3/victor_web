@@ -31,24 +31,20 @@
       </div>
     </div>
     <div class="photo-section">
-      <div class="photo-preview" *ngIf="photo; else emptyPhoto">
-        <img [src]="photo" alt="Uploaded Photo" />
-      </div>
       <ng-template #emptyPhoto>
         <div class="photo-placeholder"></div>
       </ng-template>
       <div class="photo-actions">
         <label class="upload-btn">
           <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
-          Upload photo
+          Photo (Upload your photo / Gov ID)
         </label>
         <button type="button" class="capture-btn" (click)="onCapturePhoto()">
           <span class="camera-icon">📷</span> Capture photo
         </button>
       </div>
-      <div class="photo-hint">Photo ( upload your photo / gov Id )</div>
     </div>
     <button type="submit" class="next-btn">Next</button>
   </form>
-  <div class="background-pattern"></div>
+  <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
 </div> 
