@@ -8,12 +8,19 @@
   <div class="select-slot-label">Select Your Slot</div>
   <form (ngSubmit)="onBookSlot()" autocomplete="off" class="slot-form">
     <div class="slot-selectors">
-      <div class="selector">
-        <span class="icon">📅</span>
-        <select [(ngModel)]="selectedDate" name="date" required>
-          <option value="" disabled selected>Date</option>
-          <option *ngFor="let d of dates" [value]="d.value">{{ d.label }}</option>
-        </select>
+      <div class="selector date-selector" (click)="openDatePicker(dateInput)">
+        <span class="icon">📅 <b>{{ formattedDate }}</b></span>
+        <span class="dropdown-arrow">&#9661;</span>
+        <input
+          #dateInput
+          type="date"
+          [(ngModel)]="selectedDate"
+          name="date"
+          required
+          [min]="minDate"
+          (click)="$event.stopPropagation()"
+          class="hidden-date-input"
+        />
       </div>
       <div class="selector">
         <span class="icon">🕒</span>

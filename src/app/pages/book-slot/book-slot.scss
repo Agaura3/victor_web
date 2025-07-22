@@ -69,7 +69,6 @@
 }
 
 .selector .icon {
-  margin-right: 10px;
   font-size: 22px;
 }
 
@@ -83,6 +82,27 @@ select {
   margin-left: 5px;
 }
 
+.hidden-date-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.date-selector {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.dropdown-arrow {
+  margin-left: 10px;
+  font-size: 15px;
+  color: $dblue;
+  pointer-events: none;
+  vertical-align: middle;
+}
+
 .book-btn {
   background: $dblue;
   color: #fff;
@@ -93,4 +113,11 @@ select {
   font-size: 22px;
   font-weight: 600;
   margin-top: 30px;
+}
+
+.date-value {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: $dblue;
 }
