@@ -13,16 +13,6 @@
   z-index: 1;
 }
 
-.logo-section {
-  margin-top: 40px;
-  .logo {
-    width: 175px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-}
-
 .form-title {
   font-size: 45px;
   font-style: normal;
@@ -138,7 +128,6 @@ input:focus {
     flex-direction: column;
     gap: 0.3rem;
     .upload-btn {
-      color: #002b5c;
       background: none;
       cursor: pointer;
       font-size: 22px;
@@ -147,14 +136,12 @@ input:focus {
     }
     .capture-btn {
       background: #fff;
-      color: #002b5c;
       border: 1px solid #002b5c;
-      border-radius: 20px;
+      border-radius: 40px;
       padding: 0.3rem 1rem;
       font-weight: 500;
       height: 50px;
       width: 246px;
-      cursor: pointer;
       display: flex;
       align-items: center;
       font-size: 22px;

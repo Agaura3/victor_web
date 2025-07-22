@@ -1,0 +1,96 @@
+@import '../../../styles/variables';
+
+.book-slot-container {
+  min-height: 100vh;
+  background: $page-background;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  line-height: normal;
+  font-style: normal;
+  z-index: 1;
+}
+
+.main-title {
+  font-size: 45px;
+  font-weight: 600;
+  color: $dblue;
+  text-align: center;
+  margin-top: 27%;
+  margin-bottom: 20px;
+}
+
+.address {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.desc {
+  font-size: 18px;
+  width: 500px;
+  margin-bottom: 45px;
+  font-weight: 600;
+}
+
+.select-slot-label {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+.slot-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.slot-selectors {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #003366;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: $dblue;
+}
+
+.selector .icon {
+  margin-right: 10px;
+  font-size: 22px;
+}
+
+select {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 600;
+  color: $dblue;
+  outline: none;
+  margin-left: 5px;
+}
+
+.book-btn {
+  background: $dblue;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  border: 0.5px solid $dblue;
+  padding: 0.7rem 2.5rem;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 30px;
+}

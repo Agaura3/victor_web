@@ -21,11 +21,11 @@
     <label>Company/Location
       <input type="text" [(ngModel)]="company" name="company" placeholder="Type here" />
     </label>
-    <label>Person To Meet
+    <label>Person to Meet
       <input type="text" [(ngModel)]="personToMeet" name="personToMeet" placeholder="Type here" />
     </label>
     <div class="purpose-section">
-      <div class="purpose-label">Purpose Of Visit</div>
+      <div class="purpose-label">Purpose of Visit</div>
       <div class="purpose-options">
         <button type="button" *ngFor="let p of purposes" [class.selected]="purposeOfVisit === p.value" (click)="onPurposeSelect(p.value)">{{ p.label }}</button>
       </div>
@@ -40,7 +40,7 @@
           Photo (Upload your photo / Gov ID)
         </label>
         <button type="button" class="capture-btn" (click)="onCapturePhoto()">
-          <span class="camera-icon">📷</span> Capture photo
+          <span class="camera-icon">📷</span> Capture Photo
         </button>
       </div>
     </div>

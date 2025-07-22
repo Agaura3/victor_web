@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -17,7 +18,7 @@ export class RegisterComponent {
   email = '';
   company = '';
   personToMeet = '';
-  purposeOfVisit = '';
+  purposeOfVisit = 'Meeting';
   photo: string | null = null;
 
   purposes = [
@@ -26,6 +27,10 @@ export class RegisterComponent {
     { label: 'Repair & Maintenance', value: 'Repair/Maintenance' },
     { label: 'Others', value: 'Others' }
   ];
+
+  constructor(private router: Router) {
+
+  }
 
   onPurposeSelect(purpose: string) {
     this.purposeOfVisit = purpose;
@@ -48,7 +53,6 @@ export class RegisterComponent {
   }
 
   onNext() {
-    // Placeholder for form submission or navigation
-    alert('Form submitted! (Integration pending)');
+    this.router.navigate(['/book-slot']);
   }
 } 

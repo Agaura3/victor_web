@@ -2,13 +2,23 @@
 @import 'styles/variables';
 
 html, body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: Montserrat;
 }
 /* You can add global styles to this file, and also import other style files */
 
+.logo-section {
+  margin-top: 40px;
+  .logo {
+    width: 175px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
 .bottom-right-img {
   position: fixed;
-  right: -220px;
+  right: -225px;
   bottom: -132px;
-  width: 580px;
+  width: 550px;
 }

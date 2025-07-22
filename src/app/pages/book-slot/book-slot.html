@@ -1,0 +1,29 @@
+<div class="book-slot-container">
+  <div class="logo-section">
+    <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+  </div>
+  <div class="main-title">Main Address</div>
+  <div class="address">123 Meridian Street, Boston</div>
+  <div class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phaselius dolpur us sita.</div>
+  <div class="select-slot-label">Select Your Slot</div>
+  <form (ngSubmit)="onBookSlot()" autocomplete="off" class="slot-form">
+    <div class="slot-selectors">
+      <div class="selector">
+        <span class="icon">📅</span>
+        <select [(ngModel)]="selectedDate" name="date" required>
+          <option value="" disabled selected>Date</option>
+          <option *ngFor="let d of dates" [value]="d.value">{{ d.label }}</option>
+        </select>
+      </div>
+      <div class="selector">
+        <span class="icon">🕒</span>
+        <select [(ngModel)]="selectedTime" name="time" required>
+          <option value="" disabled selected>Time</option>
+          <option *ngFor="let t of times" [value]="t.value">{{ t.label }}</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="book-btn">Book Slot</button>
+  </form>
+  <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
+</div> 

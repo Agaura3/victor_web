@@ -30,7 +30,7 @@
     letter-spacing: 1.25px;
     color: $dbeige;
     font-weight: 500;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
   }
   .datetime {
     font-weight: 100;
@@ -50,12 +50,13 @@
 }
 
 .welcome {
-  margin-top: 10px;
+  margin-top: 15px;
   font-size: 56px;
   font-weight: 400;
   line-height: normal;
   color: #fff;
   .brand-highlight {
+    margin-top: 15px;
     color: $lbeige;
     font-size: 55px;
     letter-spacing: 2.75px;
@@ -73,7 +74,6 @@
   line-height: normal;
   letter-spacing: 1.8px;
   margin-top: 50px;
-  cursor: pointer;
   width: 368px;
   height: 74px;
   flex-shrink: 0;
@@ -85,11 +85,11 @@
 }
 
 .background-pattern {
-  width: 120%;
-  height: 120%;
+  width: 150%;
+  height: 150%;
   background: url('/assets/pattern.svg') center no-repeat;
   background-size: 100%;
   position: absolute;
-  bottom: -425px;
+  bottom: -550px;
   z-index: -1;
 }

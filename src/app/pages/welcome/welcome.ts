@@ -30,6 +30,6 @@ export class WelcomeComponent {
   }
 
   onBookSlot() {
-    this.router.navigate(['/register']); // Replace with your actual route
+    this.router.navigate(['/register']); 
   }
 }
