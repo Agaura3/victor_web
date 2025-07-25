@@ -1,0 +1,65 @@
+@import '../../../styles/variables';
+
+.load-qr-container {
+  min-height: 100vh;
+  background: $page-background;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  line-height: normal;
+  font-style: normal;
+  z-index: 1;
+}
+
+.qr-title {
+  font-size: 45px;
+  font-weight: 600;
+  color: $dblue;
+  margin-top: 30px;
+}
+
+.qr-code-area {
+  width: 464px;
+  margin-top: 80px;
+  background: #fff;
+  border-radius: 30px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-image {
+  width: 270px;
+  height: 270px;
+  object-fit: contain;
+  margin-top: 20px;
+}
+
+.download-btn {
+  width: 270px;
+  background: $dblue;
+  color: $lbeige;
+  border: none;
+  border-radius: 80px;
+  padding: 15px 24px;
+  font-size: 21px;
+  font-weight: 600;
+  margin-top: 30px;
+}
+
+.email-btn {
+  width: 270px;
+  color: #000;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 80px;
+  padding: 15px 24px;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 30px;
+}
