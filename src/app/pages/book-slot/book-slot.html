@@ -1,36 +1,57 @@
 <div class="book-slot-container">
-  <div class="logo-section">
-    <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
-  </div>
-  <div class="main-title">Main Address</div>
-  <div class="address">123 Meridian Street, Boston</div>
-  <div class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phaselius dolpur us sita.</div>
-  <div class="select-slot-label">Select Your Slot</div>
-  <form (ngSubmit)="onBookSlot()" autocomplete="off" class="slot-form">
-    <div class="slot-selectors">
-      <div class="selector date-selector" (click)="openDatePicker(dateInput)">
-        <span class="icon">📅 <b>{{ formattedDate }}</b></span>
-        <span class="dropdown-arrow">&#9661;</span>
-        <input
-          #dateInput
-          type="date"
-          [(ngModel)]="selectedDate"
-          name="date"
-          required
-          [min]="minDate"
-          (click)="$event.stopPropagation()"
-          class="hidden-date-input"
-        />
-      </div>
-      <div class="selector">
-        <span class="icon">🕒</span>
-        <select [(ngModel)]="selectedTime" name="time" required>
-          <option value="" disabled selected>Time</option>
-          <option *ngFor="let t of times" [value]="t.value">{{ t.label }}</option>
-        </select>
+  <div class="container-fluid h-100">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="logo-section">
+          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        </div>
       </div>
     </div>
-    <button type="submit" class="book-btn">Book Slot</button>
-  </form>
+    
+    <div class="row justify-content-center content-section">
+      <div class="col-12 col-lg-8">
+        <div class="main-title">Main Address</div>
+        <div class="address">Unit 107, 1st Floor, Multistoried Building</div>
+        <div class="desc">SEEPZ-SEZ, MIDC, Andheri (East), Mumbai 400096</div>
+        <div class="select-slot-label">Select Your Slot</div>
+        
+        <form (ngSubmit)="onBookSlot()" autocomplete="off" class="slot-form">
+          <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+              <div class="slot-selectors">
+                <div class="selector date-selector" (click)="openDatePicker(dateInput)">
+                  <span class="icon">📅 <b>{{ formattedDate }}</b></span>
+                  <span class="dropdown-arrow">&#9661;</span>
+                  <input
+                    #dateInput
+                    type="date"
+                    [(ngModel)]="selectedDate"
+                    name="date"
+                    required
+                    [min]="minDate"
+                    (click)="$event.stopPropagation()"
+                    class="hidden-date-input"
+                  />
+                </div>
+                <div class="selector">
+                  <span class="icon">🕒</span>
+                  <select [(ngModel)]="selectedTime" name="time" required>
+                    <option value="" disabled selected>Time</option>
+                    <option *ngFor="let t of times" [value]="t.value">{{ t.label }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <button type="submit" class="book-btn w-100">Book Slot</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
   <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
 </div> 

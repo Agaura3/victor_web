@@ -1,50 +1,83 @@
 <div class="register-detail-container">
-  <div class="logo-section">
-    <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="logo-section">
+          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <h1 class="form-title">Enter Details</h1>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+        <form (ngSubmit)="onNext()" autocomplete="off" class="register-form">
+          <label class="form-label">Phone Number
+            <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Type Here"
+              required class="form-control" />
+          </label>
+
+          <div class="row name-fields-row">
+            <div class="col-12 col-sm-6">
+              <label class="form-label">First Name
+                <input type="text" [(ngModel)]="firstName" name="firstName" placeholder="First Name" required
+                  class="form-control" />
+              </label>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Last Name
+                <input type="text" [(ngModel)]="lastName" name="lastName" placeholder="Last Name" required
+                  class="form-control" />
+              </label>
+            </div>
+          </div>
+
+          <label class="form-label">Email
+            <input type="email" [(ngModel)]="email" name="email" placeholder="Type Here" required
+              class="form-control" />
+          </label>
+          <label class="form-label">Company/Location
+            <input type="text" [(ngModel)]="company" name="company" placeholder="Type Here" class="form-control" />
+          </label>
+          <label class="form-label">Person to Meet
+            <input type="text" [(ngModel)]="personToMeet" name="personToMeet" placeholder="Type Here"
+              class="form-control" />
+          </label>
+
+          <div class="purpose-section">
+            <div class="purpose-label">Purpose of Visit</div>
+            <div class="purpose-options">
+              <button type="button" *ngFor="let p of purposes" [class.selected]="purposeOfVisit === p.value"
+                (click)="onPurposeSelect(p.value)" class="purpose-btn">{{ p.label }}</button>
+            </div>
+          </div>
+
+          <div class="photo-section">
+            <ng-template #emptyPhoto>
+              <div class="photo-placeholder"></div>
+            </ng-template>
+            <label class="form-label">
+              Photo (Upload your photo / Gov ID)
+            </label>
+            <div class="photo-actions">
+              <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
+              <button type="button" class="capture-btn btn" (click)="onCapturePhoto()">
+                <span class="camera-icon">📷</span> Capture Photo
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="next-btn btn btn-primary">Next</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
-  <h1 class="form-title">Enter Details</h1>
-  <form (ngSubmit)="onNext()" autocomplete="off">
-    <label>Phone Number
-      <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" required />
-    </label>
-    <div class="name-fields">
-      <label>First name
-        <input type="text" [(ngModel)]="firstName" name="firstName" placeholder="First name" required />
-      </label>
-      <label>Last name
-        <input type="text" [(ngModel)]="lastName" name="lastName" placeholder="Last name" required />
-      </label>
-    </div>
-    <label>Email
-      <input type="email" [(ngModel)]="email" name="email" placeholder="Type here" required />
-    </label>
-    <label>Company/Location
-      <input type="text" [(ngModel)]="company" name="company" placeholder="Type here" />
-    </label>
-    <label>Person to Meet
-      <input type="text" [(ngModel)]="personToMeet" name="personToMeet" placeholder="Type here" />
-    </label>
-    <div class="purpose-section">
-      <div class="purpose-label">Purpose of Visit</div>
-      <div class="purpose-options">
-        <button type="button" *ngFor="let p of purposes" [class.selected]="purposeOfVisit === p.value" (click)="onPurposeSelect(p.value)">{{ p.label }}</button>
-      </div>
-    </div>
-    <div class="photo-section">
-      <ng-template #emptyPhoto>
-        <div class="photo-placeholder"></div>
-      </ng-template>
-      <div class="photo-actions">
-        <label class="upload-btn">
-          <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
-          Photo (Upload your photo / Gov ID)
-        </label>
-        <button type="button" class="capture-btn" (click)="onCapturePhoto()">
-          <span class="camera-icon">📷</span> Capture Photo
-        </button>
-      </div>
-    </div>
-    <button type="submit" class="next-btn">Next</button>
-  </form>
   <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
-</div> 
+</div>

@@ -6,31 +6,43 @@
   color: $lbeige;
   display: flex;
   flex-direction: column;
-  align-items: center;
   position: relative;
   text-align: center;
   overflow: hidden;
   z-index: 1;
+  padding: 0;
 }
 
 .welcome-header {
-  margin-top: 70px;
+  margin-top: 4.4rem;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
   width: 100%;
-  margin-right: 2rem;
+  padding-right: 1.5rem;
   line-height: normal;
   font-style: normal;
   text-transform: uppercase;
+  
+  @media (max-width: 767px) {
+    padding-right: 1rem;
+    padding-left: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+  
   .greeting {
     font-weight: 500;
     font-size: 25px;
     letter-spacing: 1.25px;
     color: $dbeige;
-    font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 0.6rem;
+    
+    @media (max-width: 575px) {
+      font-size: 20px;      
+      letter-spacing: 1px;
+    }
   }
   .datetime {
     font-weight: 100;
@@ -38,28 +50,60 @@
     letter-spacing: 0;
     color: #fff;
     opacity: 1;
+    
+    @media (max-width: 575px) {
+      font-size: 18px;
+    }
   }
 }
 
 .logo-section {
-  margin-top: 80px;
+  margin-top: 6rem;
+  
   .logo {
     width: 505px;
     background-repeat: no-repeat;
+    
+    @media (min-width: 576px) and (max-width: 767px) {
+      max-width: 320px;
+    }
+    
+    @media (max-width: 575px) {
+      max-width: 280px;
+    }
   }
 }
 
 .welcome {
-  margin-top: 15px;
+  margin-top: 1rem;
   font-size: 56px;
   font-weight: 400;
   line-height: normal;
   color: #fff;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 40px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 30px;
+  }
+  
   .brand-highlight {
-    margin-top: 15px;
+    margin-top: 1rem;
     color: $lbeige;
     font-size: 55px;
     letter-spacing: 2.75px;
+    
+    @media (min-width: 576px) and (max-width: 767px) {
+      font-size: 39px;
+      letter-spacing: 1.95px;
+    }
+    
+    @media (max-width: 575px) {
+      font-size: 28px;
+      letter-spacing: 1.55px;
+    }
   }
 }
 
@@ -68,19 +112,34 @@
   color: $dblue;
   border: none;
   border-radius: 40px;
-  padding: 0.7rem 2rem;
+  padding: 0.7rem 1.8rem;
   font-size: 36px;
   font-weight: 600;
   line-height: normal;
-  letter-spacing: 1.8px;
-  margin-top: 50px;
-  width: 368px;
+  margin-top: 3rem;
+  max-width: 368px;
   height: 74px;
-  flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   transition: background 0.2s;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 30px;
+    letter-spacing: 1.5px;
+    height: 64px;
+    padding: 0.6rem 1.5rem;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 25px;
+    letter-spacing: 1.3px;
+    height: 56px;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+  }
+  
   &:hover {
-    background: $lbeige;
+    background: darken($lbeige, 5%);
+    transform: translateY(-1px);
   }
 }
 
@@ -90,6 +149,18 @@
   background: url('/assets/pattern.svg') center no-repeat;
   background-size: 100%;
   position: absolute;
-  bottom: -550px;
+  bottom: -60%;
+  left: -20%;
   z-index: -1;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    width: 200%;
+    height: 200%;
+    bottom: -65%;
+    left: -25%;
+  }
+  
+  @media (max-width: 575px) {
+    bottom: -60%;
+  }
 }

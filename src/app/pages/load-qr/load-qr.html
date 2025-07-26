@@ -1,13 +1,26 @@
 <div class="load-qr-container">
-  <div class="logo-section">
-    <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
-  </div>
-  <div class="qr-code-area">
-    <div class="qr-title">QR CODE</div>
-    <!-- Placeholder for QR code image -->
-    <img [src]="qrImageUrl" alt="QR Code" class="qr-image" />
-    <button class="download-btn">Download QR Code</button>
-    <button class="email-btn">Email QR Code</button>
+  <div class="container-fluid h-100">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="logo-section">
+          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        </div>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <div class="qr-code-area">
+          <div class="qr-title">QR CODE</div>
+          <!-- Placeholder for QR code image -->
+          <img [src]="qrImageUrl" alt="QR Code" class="qr-image" />
+          <div class="button-group">
+            <button class="download-btn btn">Download QR Code</button>
+            <button class="email-btn btn">Email QR Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <img src="../../assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
 </div> 
