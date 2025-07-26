@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -12,12 +12,13 @@ import { HttpService } from '../../common/http.service';
   styleUrls: ['./login.scss']
 })
 export class LoginComponent {
+  private router = inject(Router);
+  private http = inject(HttpService);
+  
   email = '';
   password = '';
   errorMsg = '';
   loading = false;
-
-  constructor(private router: Router, private http: HttpService) { }
 
   onSubmit(event: Event) {
     event.preventDefault();

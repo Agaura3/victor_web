@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
   styleUrl: './register.scss'
 })
 export class RegisterComponent {
+  private router = inject(Router);
+
   // Form fields
   phoneNumber = '';
   firstName = '';
@@ -27,10 +29,6 @@ export class RegisterComponent {
     { label: 'Repair & Maintenance', value: 'Repair/Maintenance' },
     { label: 'Others', value: 'Others' }
   ];
-
-  constructor(private router: Router) {
-
-  }
 
   onPurposeSelect(purpose: string) {
     this.purposeOfVisit = purpose;

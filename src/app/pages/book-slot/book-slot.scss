@@ -18,10 +18,10 @@
 }
 
 .content-section {
-  margin-top: 30%;
+  margin-top: 12rem;
   
   @media (max-width: 767px) {
-    margin-top: 20%;
+    margin-top: 5rem;
   }
 }
 
@@ -188,10 +188,14 @@ select {
 
 .dropdown-arrow {
   margin-left: 10px;
-  font-size: 15px;
-  color: $dblue;
+  width: 9px;
+  height: 9px;
   pointer-events: none;
   vertical-align: middle;
+  
+  @media (max-width: 575px) {
+    margin-left: 23px;
+  }
 }
 
 .book-btn {

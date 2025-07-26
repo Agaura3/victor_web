@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,10 +8,12 @@ import { Router } from '@angular/router';
   styleUrl: './welcome.scss'
 })
 export class WelcomeComponent {
+  private router = inject(Router);
+  
   greeting: string;
   dateTime: string;
 
-  constructor(private router: Router) {
+  constructor() {
     const now = new Date();
     const hours = now.getHours();
     if (hours < 12) {
