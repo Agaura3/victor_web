@@ -83,6 +83,23 @@
   box-shadow: 0 0 0 0.2rem rgba(0, 51, 102, 0.25);
 }
 
+.loading-indicator {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.25rem;
+  font-style: italic;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .name-fields-row {
   .form-group {
     margin-bottom: 0;

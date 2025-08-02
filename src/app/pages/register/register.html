@@ -19,7 +19,8 @@
         <form (ngSubmit)="onNext()" autocomplete="off" class="register-form">
           <label class="form-label">Phone Number
             <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Type Here"
-              required class="form-control" />
+              required class="form-control" (ngModelChange)="onPhoneNumberChange()" />
+            <div *ngIf="isLoadingVisitor" class="loading-indicator">🔍 Searching for existing visitor...</div>
           </label>
 
           <div class="row name-fields-row">

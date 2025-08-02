@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { RegistrationService } from '../../common/registration.service';
 
 @Component({
   selector: 'app-book-slot',
@@ -13,6 +14,24 @@ import { Router } from '@angular/router';
 })
 export class BookSlotComponent {
   private router = inject(Router);
+  private registrationService = inject(RegistrationService);
+
+  constructor() {
+    // Log registration data on page load
+    const registrationData = this.registrationService.getRegistrationData();
+    if (registrationData) {
+      console.log('Registration Data on Book Slot Page:', registrationData);
+      console.log('Visitor Name:', `${registrationData.firstName} ${registrationData.lastName}`);
+      console.log('Phone Number:', registrationData.phoneNumber);
+      console.log('Email:', registrationData.email);
+      console.log('Company:', registrationData.company);
+      console.log('Person to Meet:', registrationData.personToMeet);
+      console.log('Purpose of Visit:', registrationData.purposeOfVisit);
+      console.log('Photo:', registrationData.photo ? 'Photo uploaded' : 'No photo');
+    } else {
+      console.log('No registration data found on Book Slot page');
+    }
+  }
   
   minDate: string = new Date().toISOString().split('T')[0];
   selectedDate: string = this.minDate;
@@ -48,6 +67,10 @@ export class BookSlotComponent {
 
   get formattedDate(): string | null {
     return this.selectedDate ? this.datePipe.transform(this.selectedDate, 'MMMM dd') : null;
+  }
+
+  get registrationData() {
+    return this.registrationService.getRegistrationData();
   }
 
   onBookSlot() {
