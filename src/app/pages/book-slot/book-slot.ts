@@ -4,6 +4,26 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { RegistrationService } from '../../common/registration.service';
+import { HttpService } from '../../common/http.service';
+
+interface VisitRequest {
+  Mobile: string;
+  FirstName: string;
+  LastName: string;
+  Email: string;
+  PhotoUrl: string | null;
+  Company: string;
+  PersonToMeet: string;
+  Purpose: number;
+  RegistrationType: number;
+  ScheduledTime: string;
+}
+
+interface VisitResponse {
+  visitId: string;
+  visitorId: string;
+  isNewVisitor: boolean;
+}
 
 @Component({
   selector: 'app-book-slot',
@@ -15,27 +35,25 @@ import { RegistrationService } from '../../common/registration.service';
 export class BookSlotComponent {
   private router = inject(Router);
   private registrationService = inject(RegistrationService);
+  private httpService = inject(HttpService);
 
   constructor() {
     // Log registration data on page load
     const registrationData = this.registrationService.getRegistrationData();
     if (registrationData) {
       console.log('Registration Data on Book Slot Page:', registrationData);
-      console.log('Visitor Name:', `${registrationData.firstName} ${registrationData.lastName}`);
-      console.log('Phone Number:', registrationData.phoneNumber);
-      console.log('Email:', registrationData.email);
-      console.log('Company:', registrationData.company);
-      console.log('Person to Meet:', registrationData.personToMeet);
-      console.log('Purpose of Visit:', registrationData.purposeOfVisit);
-      console.log('Photo:', registrationData.photo ? 'Photo uploaded' : 'No photo');
     } else {
       console.log('No registration data found on Book Slot page');
     }
+
+    // Set default time based on selected date
+    this.setDefaultTime();
   }
   
   minDate: string = new Date().toISOString().split('T')[0];
   selectedDate: string = this.minDate;
   selectedTime: string = '';
+  isBooking = false;
   times = [
     { label: '8:00 AM', value: '08:00' },
     { label: '8:30 AM', value: '08:30' },
@@ -73,10 +91,96 @@ export class BookSlotComponent {
     return this.registrationService.getRegistrationData();
   }
 
+  private getPurposeNumber(purpose: string): number {
+    switch (purpose) {
+      case 'Meeting': return 1;
+      case 'Interview': return 2;
+      case 'Repair/Maintenance': return 3;
+      case 'Others': return 4;
+      default: return 1;
+    }
+  }
+
+  private formatScheduledTime(date: string, time: string): string {
+    const dateTime = new Date(`${date}T${time}:00`);
+    return dateTime.toISOString();
+  }
+
+  private setDefaultTime() {
+    const today = new Date().toISOString().split('T')[0];
+    const currentTime = new Date();
+    const currentHour = currentTime.getHours();
+    const currentMinute = currentTime.getMinutes();
+
+    if (this.selectedDate === today) {
+      // For today, find the next available time slot
+      const nextSlot = this.findNextAvailableSlot(currentHour, currentMinute);
+      this.selectedTime = nextSlot;
+    } else {
+      // For future dates, default to 8:00 AM
+      this.selectedTime = '08:00';
+    }
+  }
+
+  private findNextAvailableSlot(currentHour: number, currentMinute: number): string {
+    // Find the next available time slot after current time
+    for (const timeSlot of this.times) {
+      const [hour, minute] = timeSlot.value.split(':').map(Number);
+      if (hour > currentHour || (hour === currentHour && minute > currentMinute)) {
+        return timeSlot.value;
+      }
+    }
+    // If no future slots today, default to first slot of next day
+    return '08:00';
+  }
+
+  onDateChange() {
+    // When date changes, update the default time
+    this.setDefaultTime();
+  }
+
   onBookSlot() {
-    // Booking logic here
-    //alert(`Slot booked for ${this.formattedDate} at ${this.selectedTime}`);
-    this.router.navigate(['/load-qr']);
+    const registrationData = this.registrationService.getRegistrationData();
+    
+    if (!registrationData) {
+      console.error('No registration data available');
+      return;
+    }
+
+    if (!this.selectedDate || !this.selectedTime) {
+      console.error('Please select both date and time');
+      return;
+    }
+
+    const requestData: VisitRequest = {
+      Mobile: registrationData.phoneNumber,
+      FirstName: registrationData.firstName,
+      LastName: registrationData.lastName,
+      Email: registrationData.email,
+      PhotoUrl: registrationData.photo,
+      Company: registrationData.company,
+      PersonToMeet: registrationData.personToMeet,
+      Purpose: this.getPurposeNumber(registrationData.purposeOfVisit),
+      RegistrationType: 2, // Assuming this is the default value
+      ScheduledTime: this.formatScheduledTime(this.selectedDate, this.selectedTime)
+    };
+
+    console.log('Sending visit request:', requestData);
+    this.isBooking = true;
+
+    this.httpService.post<VisitResponse>('/visit/visitor-and-visit', requestData).subscribe({
+      next: (response) => {
+        console.log('Visit booking successful:', response);
+        this.isBooking = false;
+        // Navigate to load-qr page with visitId
+        this.router.navigate(['/load-qr', response.visitId]);
+      },
+      error: (error) => {
+        console.error('Visit booking failed:', error);
+        this.isBooking = false;
+        // Handle error - could show user-friendly message
+      }
+    });
   }
 
   openDatePicker(input: HTMLInputElement) {

@@ -12,11 +12,26 @@
       <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
         <div class="qr-code-area">
           <div class="qr-title">QR CODE</div>
-          <!-- Placeholder for QR code image -->
-          <img [src]="qrImageUrl" alt="QR Code" class="qr-image" />
+                    <!-- QR code image with loading and error states -->
+          <div class="qr-image-container">
+            <!-- Loading State -->
+            <div *ngIf="isLoadingQr" class="loading-indicator">
+              <div class="spinner"></div>
+              <p>Loading QR Code...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div *ngIf="hasError" class="error-message">
+              <p>Failed to load QR Code</p>
+              <button class="retry-btn" (click)="loadQrImage()">Retry</button>
+            </div>
+            
+            <!-- Success State -->
+            <img *ngIf="qrImageUrl && !hasError" [src]="qrImageUrl" alt="QR Code" class="qr-image" (load)="onImageLoad()" (error)="onImageError()" />
+          </div>
           <div class="button-group">
-            <button class="download-btn btn">Download QR Code</button>
-            <button class="email-btn btn">Email QR Code</button>
+            <button class="download-btn btn" [disabled]="isLoadingQr || !qrImageUrl" (click)="downloadQrCode()">Download QR Code</button>
+            <button class="email-btn btn" [disabled]="isLoadingQr">Email QR Code</button>
           </div>
         </div>
       </div>

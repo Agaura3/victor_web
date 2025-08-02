@@ -22,6 +22,12 @@ export class HttpService {
     );
   }
 
+  getBlob(url: string): Observable<Blob> {
+    return this.http.get(this.baseUrl + url, { responseType: 'blob' }).pipe(
+      catchError(this.handleError)
+    );
+  }
+
   private handleError(error: HttpErrorResponse) {
     return throwError(() => error);
   }

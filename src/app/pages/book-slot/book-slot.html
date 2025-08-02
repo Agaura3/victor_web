@@ -30,6 +30,7 @@
                     required
                     [min]="minDate"
                     (click)="$event.stopPropagation()"
+                    (ngModelChange)="onDateChange()"
                     class="hidden-date-input"
                   />
                 </div>
@@ -46,7 +47,10 @@
           
           <div class="row justify-content-center">
             <div class="col-12">
-              <button type="submit" class="book-btn w-100">Book Slot</button>
+              <button type="submit" class="book-btn w-100" [disabled]="isBooking">
+                <span *ngIf="!isBooking">Book Slot</span>
+                <span *ngIf="isBooking">Booking...</span>
+              </button>
             </div>
           </div>
         </form>

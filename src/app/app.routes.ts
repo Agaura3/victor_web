@@ -11,7 +11,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'book-slot', component: BookSlotComponent },
   {
-    path: 'load-qr',
+    path: 'load-qr/:visitId',
     loadComponent: () => import('./pages/load-qr/load-qr').then(m => m.LoadQrComponent)
   },
 ];
