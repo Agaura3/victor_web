@@ -82,7 +82,7 @@
             <div class="photo-actions">
               <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
               <button type="button" class="capture-btn btn" (click)="onCapturePhoto()">
-                <span class="camera-icon">📷</span> 
+                <img src="assets/camera.svg" alt="Camera" class="camera-icon" />
                 {{ isCameraActive ? 'Take Photo' : 'Capture Photo' }}
               </button>
               <button type="button" class="cancel-btn btn" (click)="onCancelCapture()" *ngIf="isCameraActive">

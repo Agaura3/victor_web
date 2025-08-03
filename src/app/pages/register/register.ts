@@ -184,7 +184,11 @@ export class RegisterComponent implements OnDestroy {
 
       // Set camera active and trigger change detection
       this.isCameraActive = true;
-      this.cdr.detectChanges();
+      
+      // Use setTimeout to avoid change detection error
+      setTimeout(() => {
+        this.cdr.detectChanges();
+      }, 0);
       
       // Wait a bit for the DOM to update
       await new Promise(resolve => setTimeout(resolve, 50));
@@ -230,7 +234,6 @@ export class RegisterComponent implements OnDestroy {
       console.error('Error starting camera:', error);
       this.isCameraActive = false;
       this.stream = null;
-      this.cdr.detectChanges();
       
       // Provide more specific error messages
       if (error instanceof DOMException) {
@@ -291,7 +294,11 @@ export class RegisterComponent implements OnDestroy {
       this.stream = null;
     }
     this.isCameraActive = false;
-    this.cdr.detectChanges();
+    
+    // Use setTimeout to avoid change detection error
+    setTimeout(() => {
+      this.cdr.detectChanges();
+    }, 0);
   }
 
   onCancelCapture() {
