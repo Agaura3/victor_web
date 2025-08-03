@@ -59,16 +59,34 @@
           </div>
 
           <div class="photo-section">
-            <ng-template #emptyPhoto>
-              <div class="photo-placeholder"></div>
-            </ng-template>
             <label class="form-label">
               Photo (Upload your photo / Gov ID)
             </label>
+            
+            <!-- Camera Preview -->
+            <div class="camera-preview" [class.active]="isCameraActive" style="display: none;">
+              <video #videoElement 
+                     autoplay 
+                     playsinline 
+                     muted 
+                     class="camera-video">
+              </video>
+              <canvas #canvasElement style="display: none;"></canvas>
+            </div>
+
+            <!-- Captured Photo Display -->
+            <div class="captured-photo" [class.show]="photo && !isCameraActive" style="display: none;">
+              <img [src]="photo" alt="Captured photo" class="photo-display" />
+            </div>
+
             <div class="photo-actions">
               <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
               <button type="button" class="capture-btn btn" (click)="onCapturePhoto()">
-                <span class="camera-icon">📷</span> Capture Photo
+                <span class="camera-icon">📷</span> 
+                {{ isCameraActive ? 'Take Photo' : 'Capture Photo' }}
+              </button>
+              <button type="button" class="cancel-btn btn" (click)="onCancelCapture()" *ngIf="isCameraActive">
+                Cancel
               </button>
             </div>
           </div>
