@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpService } from '../../common/http.service';
 import { RegistrationService } from '../../common/registration.service';
+import { NotificationService } from '../../common/notification.service';
 import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
 import { Subject, of } from 'rxjs';
 
@@ -32,6 +33,7 @@ export class RegisterComponent {
   private httpService = inject(HttpService);
   private registrationService = inject(RegistrationService);
   private phoneNumberSubject = new Subject<string>();
+  private notificationService = inject(NotificationService);
 
   // Form fields
   phoneNumber = '';
@@ -132,7 +134,7 @@ export class RegisterComponent {
 
   onCapturePhoto() {
     // Placeholder for camera integration
-    alert('Camera integration coming soon!');
+    this.notificationService.info('Camera integration coming soon!');
   }
 
   onNext() {

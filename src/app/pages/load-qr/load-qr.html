@@ -31,7 +31,10 @@
           </div>
           <div class="button-group">
             <button class="download-btn btn" [disabled]="isLoadingQr || !qrImageUrl" (click)="downloadQrCode()">Download QR Code</button>
-            <button class="email-btn btn" [disabled]="isLoadingQr">Email QR Code</button>
+            <button class="email-btn btn" [disabled]="isLoadingQr || isEmailingQr" (click)="emailQrCode()">
+              <span *ngIf="!isEmailingQr">Email QR Code</span>
+              <span *ngIf="isEmailingQr">Sending...</span>
+            </button>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from '../../common/http.service';
+import { NotificationService } from '../../common/notification.service';
 
 @Component({
   selector: 'app-load-qr',
@@ -14,10 +15,13 @@ export class LoadQrComponent {
   private route = inject(ActivatedRoute);
   private httpService = inject(HttpService);
   private cdr = inject(ChangeDetectorRef);
+  private notificationService = inject(NotificationService);
   public qrImageUrl: string | null = null;
   public visitId: string | null = null;
   public isLoadingQr = false;
   public hasError = false;
+  public isEmailingQr = false;
+  public emailError = false;
 
   constructor() {
     // Get visitId from route parameters
@@ -120,6 +124,57 @@ export class LoadQrComponent {
     document.body.removeChild(link);
     
     console.log('QR code download initiated');
+    this.notificationService.success('QR Code downloaded successfully!');
+  }
+
+  emailQrCode() {
+    if (!this.visitId) {
+      console.error('No visitId available for email');
+      return;
+    }
+
+    this.isEmailingQr = true;
+    this.emailError = false;
+    console.log('Sending email request for visitId:', this.visitId);
+
+    // Add a timeout to handle hanging requests
+    const timeout = setTimeout(() => {
+      console.log('Email API call timeout - forcing error state');
+      this.isEmailingQr = false;
+      this.emailError = true;
+      this.cdr.detectChanges();
+      console.log('Showing timeout error notification...');
+      this.notificationService.error('Email request timed out. Please try again.', 10000);
+    }, 10000); // 10 second timeout
+
+    this.httpService.post(`/visit/${this.visitId}/send-qr`, {}).subscribe({
+      next: (response: any) => {
+        clearTimeout(timeout);
+        console.log('Email sent successfully:', response);
+        this.isEmailingQr = false;
+        this.emailError = false;
+        this.cdr.detectChanges();
+        
+        console.log('Showing success notification...');
+        this.notificationService.success('QR Code has been sent to your email successfully!', 10000);
+      },
+      error: (error: any) => {
+        clearTimeout(timeout);
+        console.error('Failed to send email:', error);
+        console.log('Email error details:', {
+          status: error?.status,
+          statusText: error?.statusText,
+          message: error?.message,
+          error: error
+        });
+        this.isEmailingQr = false;
+        this.emailError = true;
+        this.cdr.detectChanges();
+        
+        console.log('Showing error notification...');
+        this.notificationService.error('Failed to send QR Code to email. Please try again.', 10000);
+      }
+    });
   }
   
   // Add properties and methods for QR code logic here
