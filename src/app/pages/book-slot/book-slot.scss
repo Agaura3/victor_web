@@ -173,17 +173,47 @@ select {
   }
 }
 
-.hidden-date-input {
-  opacity: 0;
-  width: 0;
-  height: 0;
+
+.date-input {
   position: absolute;
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+  
+  /* iOS Safari specific styles */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* Ensure it's clickable on iOS */
+  font-size: 16px; /* Prevents zoom on iOS */
+  
+  /* Make sure the input is accessible */
+  pointer-events: auto;
+  
+  /* Additional mobile optimizations */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  
+  /* Ensure proper sizing on mobile */
+  min-height: 44px; /* iOS minimum touch target */
+  min-width: 44px;
+  
+  /* Ensure the input is properly positioned and accessible */
+  border: none;
+  background: transparent;
+  outline: none;
 }
+
 .date-selector {
   cursor: pointer;
   position: relative;
   user-select: none;
+  overflow: hidden;
 }
 
 .dropdown-arrow {

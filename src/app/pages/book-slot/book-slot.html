@@ -19,7 +19,7 @@
           <div class="row justify-content-center">
             <div class="col-12 col-sm-10 col-md-8 col-lg-6">
               <div class="slot-selectors">
-                <div class="selector date-selector" (click)="openDatePicker(dateInput)">
+                <div class="selector date-selector" (click)="triggerDatePicker()">
                   <span class="icon">📅 <b>{{ formattedDate }}</b></span>
                   <img src="assets/arraw-button-up.png" alt="dropdown arrow" class="dropdown-arrow" />
                   <input
@@ -29,9 +29,9 @@
                     name="date"
                     required
                     [min]="minDate"
-                    (click)="$event.stopPropagation()"
                     (ngModelChange)="onDateChange()"
-                    class="hidden-date-input"
+                    class="date-input"
+                    autocomplete="off"
                   />
                 </div>
                 <div class="selector">

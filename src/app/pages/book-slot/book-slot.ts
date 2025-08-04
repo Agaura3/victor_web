@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
@@ -33,6 +33,8 @@ interface VisitResponse {
   styleUrl: './book-slot.scss'
 })
 export class BookSlotComponent {
+  @ViewChild('dateInput', { static: true }) dateInput!: ElementRef<HTMLInputElement>;
+  
   private router = inject(Router);
   private registrationService = inject(RegistrationService);
   private httpService = inject(HttpService);
@@ -183,11 +185,24 @@ export class BookSlotComponent {
     });
   }
 
-  openDatePicker(input: HTMLInputElement) {
-    if (input.showPicker) {
-      input.showPicker();
-    } else {
-      input.click();
+  triggerDatePicker() {
+    if (this.dateInput && this.dateInput.nativeElement) {
+      const dateInput = this.dateInput.nativeElement;
+      
+      // For modern browsers that support showPicker
+      if (dateInput.showPicker && typeof dateInput.showPicker === 'function') {
+        try {
+          dateInput.showPicker();
+        } catch (error) {
+          // Fallback to click if showPicker fails
+          dateInput.click();
+        }
+      } else {
+        // Fallback for older browsers
+        dateInput.click();
+      }
     }
   }
+
+
 } 
