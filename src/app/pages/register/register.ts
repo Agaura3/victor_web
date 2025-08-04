@@ -98,14 +98,17 @@ export class RegisterComponent implements OnDestroy {
   }
 
   onPhoneNumberChange() {
+    // Convert phone number to string for validation
+    const phoneNumberStr = String(this.phoneNumber || '');
+    
     // Reset loading state if phone number is not 10 digits
-    if (!this.phoneNumber || this.phoneNumber.length !== 10 || !/^\d{10}$/.test(this.phoneNumber)) {
+    if (!phoneNumberStr || phoneNumberStr.length !== 10 || !/^\d{10}$/.test(phoneNumberStr)) {
       this.isLoadingVisitor = false;
       return;
     }
     
     // Only trigger API call if phone number is exactly 10 digits
-    this.phoneNumberSubject.next(this.phoneNumber);
+    this.phoneNumberSubject.next(phoneNumberStr);
   }
 
   private getVisitorByPhone(phoneNumber: string) {
@@ -225,8 +228,6 @@ export class RegisterComponent implements OnDestroy {
             console.log('Video started playing');
           }).catch(reject);
         });
-        
-        this.notificationService.success('Camera started. Click again to capture photo.');
       } else {
         throw new Error('Video element not available');
       }
@@ -281,7 +282,6 @@ export class RegisterComponent implements OnDestroy {
       // Stop camera
       await this.stopCamera();
 
-      this.notificationService.success('Photo captured successfully!');
     } catch (error) {
       console.error('Error capturing photo:', error);
       this.notificationService.error('Failed to capture photo.');
@@ -303,13 +303,45 @@ export class RegisterComponent implements OnDestroy {
 
   onCancelCapture() {
     this.stopCamera();
-    this.notificationService.info('Camera stopped.');
   }
 
   onNext() {
+    // Validate required fields
+    const requiredFields = [
+      { field: 'phoneNumber', value: this.phoneNumber, label: 'Phone Number' },
+      { field: 'firstName', value: this.firstName, label: 'First Name' },
+      { field: 'lastName', value: this.lastName, label: 'Last Name' },
+      { field: 'email', value: this.email, label: 'Email' }
+    ];
+
+    const missingFields = requiredFields.filter(field => {
+      const value = String(field.value || '');
+      return !value || value.trim() === '';
+    });
+
+    if (missingFields.length > 0) {
+      const missingFieldLabels = missingFields.map(field => field.label).join(', ');
+      this.notificationService.error(`Please fill in the following required fields: ${missingFieldLabels}`);
+      return;
+    }
+
+    // Validate phone number format (10 digits)
+    const phoneNumberStr = String(this.phoneNumber);
+    if (!/^\d{10}$/.test(phoneNumberStr)) {
+      this.notificationService.error('Please enter a valid 10-digit phone number');
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(this.email)) {
+      this.notificationService.error('Please enter a valid email address');
+      return;
+    }
+
     // Save registration data before navigating
     const registrationData = {
-      phoneNumber: this.phoneNumber,
+      phoneNumber: phoneNumberStr,
       firstName: this.firstName,
       lastName: this.lastName,
       email: this.email,

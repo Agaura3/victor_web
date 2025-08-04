@@ -18,8 +18,8 @@
       <div class="col-12 col-sm-10 col-md-8 col-lg-6">
         <form (ngSubmit)="onNext()" autocomplete="off" class="register-form">
           <label class="form-label">Phone Number
-            <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Type Here"
-              required class="form-control" (ngModelChange)="onPhoneNumberChange()" />
+            <input type="number" [(ngModel)]="phoneNumber" name="phoneNumber" placeholder="Type Here"
+              required class="form-control" (ngModelChange)="onPhoneNumberChange()" maxlength="10" />
             <div *ngIf="isLoadingVisitor" class="loading-indicator">🔍 Searching for existing visitor...</div>
           </label>
 
