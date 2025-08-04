@@ -25,6 +25,13 @@
   }
 }
 
+/* Center form container */
+.form-container-centered {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .register-form {
   width: 100%;
   max-width: 600px;
