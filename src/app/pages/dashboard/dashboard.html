@@ -1,0 +1,53 @@
+<div class="dashboard-container">
+  <div class="header">
+    <div class="left">
+      <div class="greeting">{{ greeting }}</div>
+      <div class="datetime">{{ dateTime }}</div>
+    </div>
+    <div class="center">
+      <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery" class="brand" />
+    </div>
+    <div class="right">
+      <div class="welcome">Hi, {{ firstName || 'User' }}</div>
+      <button class="btn btn-secondary small" (click)="onLogout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card total">
+      <div class="label">Total Visitors</div>
+      <div class="value">30</div>
+    </div>
+    <div class="card checked-in">
+      <div class="label">Checked In</div>
+      <div class="value">12</div>
+    </div>
+    <div class="card checked-out">
+      <div class="label">Checked Out</div>
+      <div class="value">6</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <input type="text" placeholder="Search here..." />
+      <button class="icon-btn" aria-label="scan">
+        <img src="assets/camera.svg" alt="scan" />
+      </button>
+    </div>
+    <button class="btn btn-primary add">Add Visitor</button>
+  </div>
+
+  <div class="list">
+    <div class="row-item" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="avatar"><img src="assets/avatar.svg" alt="avatar" /></div>
+      <div class="name">Visitor Name</div>
+      <div class="purpose">Visit Purpose</div>
+      <div class="details">Other Details</div>
+      <div class="time">9:30 AM</div>
+      <div class="action"><button class="btn btn-primary outline">Check Out</button></div>
+    </div>
+  </div>
+</div>
+
+
