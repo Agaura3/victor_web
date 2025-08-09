@@ -7,6 +7,7 @@ import { RegistrationService } from '../../common/registration.service';
 import { NotificationService } from '../../common/notification.service';
 import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
 import { Subject, of } from 'rxjs';
+import { AuthService } from '../../common/auth.service';
 
 interface Visitor {
   id: string;
@@ -38,6 +39,10 @@ export class RegisterComponent implements OnDestroy {
   private phoneNumberSubject = new Subject<string>();
   private notificationService = inject(NotificationService);
   private cdr = inject(ChangeDetectorRef);
+  private auth = inject(AuthService);
+
+  // Context flags
+  isAuthenticatedFlow = false;
 
   // Form fields
   phoneNumber = '';
@@ -95,6 +100,10 @@ export class RegisterComponent implements OnDestroy {
         console.log('Unexpected error:', error);
       }
     });
+  }
+  ngOnInit() {
+    // Determine if this page is being accessed by a logged-in user via auth state
+    this.isAuthenticatedFlow = this.auth.isLoggedIn();
   }
 
   onPhoneNumberChange() {
@@ -346,6 +355,7 @@ export class RegisterComponent implements OnDestroy {
       lastName: this.lastName,
       email: this.email,
       company: this.company,
+      registrationType: this.isAuthenticatedFlow ? 1 : 2,
       personToMeet: this.personToMeet,
       purposeOfVisit: this.purposeOfVisit,
       photo: this.photo,

@@ -34,6 +34,10 @@ export class DashboardComponent {
     this.auth.clearSession();
     this.router.navigate(['/login']);
   }
+
+  onAddVisitor() {
+    this.router.navigate(['/register']);
+  }
 }
 
 
