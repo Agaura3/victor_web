@@ -4,6 +4,7 @@ import { RegisterComponent } from './pages/register/register';
 import { LoginComponent } from './pages/login/login';
 import { BookSlotComponent } from './pages/book-slot/book-slot';
 import { authGuard } from './common/auth.guard';
+import { roleGuard } from './common/role.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -15,6 +16,12 @@ export const routes: Routes = [
     path: 'dashboard',
     loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.DashboardComponent),
     canActivate: [authGuard]
+  },
+  {
+    path: 'user',
+    loadComponent: () => import('./pages/user/user').then(m => m.UserComponent),
+    canActivate: [authGuard, roleGuard],
+    data: { roles: [3] }
   },
   {
     path: 'load-qr/:visitId',

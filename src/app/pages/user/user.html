@@ -1,0 +1,154 @@
+<div class="user-container">
+  <div class="header">
+    <div class="left">
+      <div class="greeting">{{ greeting }}</div>
+      <div class="datetime">{{ dateTime }}</div>
+    </div>
+    <div class="center">
+      <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery" class="brand" />
+    </div>
+    <div class="right">
+      <div class="welcome">Hi, {{ firstName || 'User' }}</div>
+      <button class="btn btn-secondary small" (click)="onLogout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <input type="text" placeholder="Search here..." [(ngModel)]="searchTerm" />
+      <button class="icon-btn" aria-label="scan">
+        <img src="assets/camera.svg" alt="scan" />
+      </button>
+    </div>
+    <button class="btn btn-primary add" (click)="openCreateModal()">Create New User</button>
+  </div>
+
+  <div class="section">
+    <div class="section-header">All Users</div>
+    <div class="card-table">
+      <div class="loading" *ngIf="loading">Loading...</div>
+      <table class="table" *ngIf="!loading">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Active</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filteredUsers">
+            <td>{{ u.firstName }}</td>
+            <td>{{ u.lastName }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <span *ngIf="u.role === 1">Receptionist</span>
+              <span *ngIf="u.role === 2">ITAdmin</span>
+              <span *ngIf="u.role === 3">SuperAdmin</span>
+            </td>
+            <td>{{ u.isActive ? 'Yes' : 'No' }}</td>
+            <td class="actions">
+              <button class="btn icon edit" title="Edit" (click)="openEditModal(u)">
+                <span class="icon">✎</span>
+              </button>
+              <button class="btn icon edit" title="Change Password" (click)="openChangePasswordModal(u)">
+                <span class="icon">🔒</span>
+              </button>
+              <button class="btn icon delete" title="Delete" (click)="deleteUser(u.id)">
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 3h6a1 1 0 0 1 1 1v1h4v2h-1v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7H4V5h4V4a1 1 0 0 1 1-1zm1 2h4V5h-4V5zM7 7v12h10V7H7zm3 2h2v8h-2V9zm4 0h2v8h-2V9z" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Create User Modal -->
+<div class="modal-overlay" *ngIf="isCreateModalOpen">
+  <div class="user-modal">
+    <div class="user-modal-header">
+      <h3>Create New User</h3>
+      <button class="user-btn-close" (click)="closeCreateModal()">×</button>
+    </div>
+    <div class="user-modal-body">
+      <form (submit)="$event.preventDefault(); createUser()" class="user-form">
+        <label>First Name</label>
+        <input type="text" [(ngModel)]="newFirstName" name="firstName" class="form-control" />
+        <label>Last Name</label>
+        <input type="text" [(ngModel)]="newLastName" name="lastName" class="form-control" />
+        <label>Email</label>
+        <input type="email" [(ngModel)]="newEmail" name="email" class="form-control" />
+        <label>Password</label>
+        <input type="password" [(ngModel)]="newPassword" name="password" class="form-control" />
+        <label>Role</label>
+        <select [(ngModel)]="newRole" name="role" class="form-control">
+          <option [ngValue]="1">Receptionist</option>
+          <option [ngValue]="2">ITAdmin</option>
+          <option [ngValue]="3">SuperAdmin</option>
+        </select>
+        <div class="user-modal-actions">
+          <button type="button" class="btn btn-light" (click)="closeCreateModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit User Modal -->
+<div class="modal-overlay" *ngIf="isEditModalOpen">
+  <div class="user-modal">
+    <div class="user-modal-header">
+      <h3>Edit User</h3>
+      <button class="user-btn-close" (click)="closeEditModal()">×</button>
+    </div>
+    <div class="user-modal-body">
+      <form (submit)="$event.preventDefault(); saveEdit(editingUserId!)" class="user-form">
+        <label>First Name</label>
+        <input type="text" [(ngModel)]="editFirstName" name="editFirstName" class="form-control" />
+        <label>Last Name</label>
+        <input type="text" [(ngModel)]="editLastName" name="editLastName" class="form-control" />
+        <label>Role</label>
+        <select class="form-control" [(ngModel)]="editRole" name="editRole">
+          <option [ngValue]="1">Receptionist</option>
+          <option [ngValue]="2">ITAdmin</option>
+          <option [ngValue]="3">SuperAdmin</option>
+        </select>
+        <div class="user-modal-actions">
+          <button type="button" class="btn btn-light" (click)="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" *ngIf="isChangePasswordModalOpen">
+  <div class="user-modal">
+    <div class="user-modal-header">
+      <h3>Change Password</h3>
+      <button class="user-btn-close" (click)="closeChangePasswordModal()">×</button>
+    </div>
+    <div class="user-modal-body">
+      <form (submit)="$event.preventDefault(); submitChangePassword()" class="user-form">
+        <label>New Password</label>
+        <input type="password" [(ngModel)]="changeNewPassword" name="changeNewPassword" class="form-control" />
+        <label>Confirm Password</label>
+        <input type="password" [(ngModel)]="changeConfirmPassword" name="changeConfirmPassword" class="form-control" />
+        <div class="user-modal-actions">
+          <button type="button" class="btn btn-light" (click)="closeChangePasswordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+

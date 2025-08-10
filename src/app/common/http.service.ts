@@ -22,6 +22,18 @@ export class HttpService {
     );
   }
 
+  put<T>(url: string, body: any): Observable<T> {
+    return this.http.put<T>(this.baseUrl + url, body).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  delete<T>(url: string): Observable<T> {
+    return this.http.delete<T>(this.baseUrl + url).pipe(
+      catchError(this.handleError)
+    );
+  }
+
   getBlob(url: string): Observable<Blob> {
     return this.http.get(this.baseUrl + url, { responseType: 'blob' }).pipe(
       catchError(this.handleError)
