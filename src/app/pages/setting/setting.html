@@ -1,0 +1,36 @@
+<div class="user-container">
+  <div class="header">
+    <div class="left">
+      <div class="greeting">{{ greeting }}</div>
+      <div class="datetime">{{ dateTime }}</div>
+    </div>
+    <div class="center">
+      <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery" class="brand" />
+    </div>
+    <div class="right">
+      <div class="welcome">Hi, {{ firstName || 'User' }}</div>
+      <button class="btn btn-secondary small" (click)="onLogout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">WiFi Settings</div>
+    <div class="card-table">
+      <div class="loading" *ngIf="loading">Loading...</div>
+
+      <form class="user-form" *ngIf="!loading" (submit)="$event.preventDefault(); saveWifiSettings()">
+        <label>SSID</label>
+        <input type="text" [(ngModel)]="ssid" name="ssid" class="form-control" />
+
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" name="password" class="form-control" />
+
+        <div class="user-modal-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+

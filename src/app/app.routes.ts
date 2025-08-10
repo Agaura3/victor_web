@@ -24,6 +24,11 @@ export const routes: Routes = [
     data: { roles: [3] }
   },
   {
+    path: 'setting',
+    loadComponent: () => import('./pages/setting/setting').then(m => m.SettingComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'load-qr/:visitId',
     loadComponent: () => import('./pages/load-qr/load-qr').then(m => m.LoadQrComponent)
   },
