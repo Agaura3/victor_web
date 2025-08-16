@@ -79,17 +79,42 @@
     border-radius: 2rem;
     display: flex;
     align-items: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 1rem;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border: 1px solid #000;
+    gap: 0.75rem;
+
+    .search-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+    }
 
     input {
       border: none;
       outline: none;
       flex: 1;
-      padding: 0.5rem 0.75rem;
+      padding: 0;
       background: transparent;
+      font-size: 1rem;
+      color: #333;
+      
+      &::placeholder {
+        color: #666;
+      }
     }
-    .icon-btn { background: transparent; border: none; padding: 0.25rem; }
+    
+    .scan-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
   }
 
   .add { border-radius: 2rem; padding: 0.25rem 3rem; font-size: 1.375rem; font-weight: 600; border: 1px solid #F3D9A8; color: $lbeige; }

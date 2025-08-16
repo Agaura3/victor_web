@@ -38,6 +38,108 @@ export class DashboardComponent {
   onAddVisitor() {
     this.router.navigate(['/register']);
   }
+
+  async onScanQR() {
+    try {
+      // Check if the browser supports getUserMedia
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Camera access is not supported in this browser');
+        return;
+      }
+
+      // Request camera access
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { 
+          facingMode: 'environment', // Use back camera if available
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        } 
+      });
+
+      // Create video element to display camera feed
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      video.setAttribute('playsinline', 'true');
+      video.style.width = '100%';
+      video.style.height = '100%';
+
+      // Create modal container
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      `;
+
+      // Create close button
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '✕';
+      closeBtn.style.cssText = `
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 1001;
+      `;
+
+      // Create scan instructions
+      const instructions = document.createElement('div');
+      instructions.textContent = 'Point camera at QR code to scan';
+      instructions.style.cssText = `
+        color: #fff;
+        font-size: 18px;
+        margin-bottom: 20px;
+        text-align: center;
+      `;
+
+      // Add elements to modal
+      modal.appendChild(closeBtn);
+      modal.appendChild(instructions);
+      modal.appendChild(video);
+
+      // Add modal to body
+      document.body.appendChild(modal);
+
+      // Start video
+      await video.play();
+
+      // Close modal and stop camera when close button is clicked
+      closeBtn.onclick = () => {
+        stream.getTracks().forEach(track => track.stop());
+        document.body.removeChild(modal);
+      };
+
+      // Close modal when clicking outside video
+      modal.onclick = (e) => {
+        if (e.target === modal) {
+          stream.getTracks().forEach(track => track.stop());
+          document.body.removeChild(modal);
+        }
+      };
+
+      // TODO: Implement actual QR code scanning logic here
+      // You can use libraries like jsQR or ZXing for this
+      console.log('Camera opened for QR scanning');
+
+    } catch (error) {
+      console.error('Error accessing camera:', error);
+      alert('Unable to access camera. Please check permissions.');
+    }
+  }
 }
 
 
