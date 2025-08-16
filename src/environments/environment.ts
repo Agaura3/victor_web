@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:5130/api'
+  apiBaseUrl: 'https://smartvmsapi.brownkites.tech/api'
 }; 

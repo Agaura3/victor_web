@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 @import 'styles/variables';
 
 // Import Bootstrap
@@ -17,7 +17,7 @@ html, body {
 /* You can add global styles to this file, and also import other style files */
 
 .logo-section {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   .logo {
     width: 175px;
     height: auto;
@@ -31,9 +31,9 @@ html, body {
 
 .bottom-right-img {
   position: fixed;
-  right: -225px;
-  bottom: -132px;
-  width: 550px;
+  right: -200px;
+  bottom: -120px;
+  width: 540px;
   z-index: -1;
 
   @media (max-width: 575px) {

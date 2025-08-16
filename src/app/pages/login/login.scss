@@ -39,9 +39,6 @@
     margin-bottom: 12px;
   }
   
-  img {
-    background: #F1F1F1;
-  }
 }
 
 .avatar {
@@ -145,7 +142,7 @@ h2 {
   padding: 13px 68px;
   justify-content: center;
   align-items: center;
-  border: none;
+  border: 1px solid #F3D9A8;
   margin-top: 25px;
   font-size: 18px;
   font-style: normal;
@@ -153,7 +150,7 @@ h2 {
   line-height: normal;
   border-radius: 24px;
   background: $dblue;
-  color: #fff;
+  color: $button-color;
   transition: all 0.2s ease;
   
   @media (min-width: 576px) and (max-width: 767px) {
@@ -193,4 +190,8 @@ h2 {
     font-size: 12px;
     padding: 6px 10px;
   }
+}
+
+.bottom-right-img {
+  z-index: 0;
 }
