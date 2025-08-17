@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
+import jsQR from 'jsqr';
 
 @Component({
   selector: 'app-dashboard',
@@ -117,6 +118,63 @@ export class DashboardComponent {
       // Start video
       await video.play();
 
+      // Create canvas for QR code detection
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      
+      // Set canvas size to match video dimensions
+      const setCanvasSize = () => {
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        console.log('Canvas size set to:', canvas.width, 'x', canvas.height);
+      };
+
+      // QR code detection function
+      const detectQR = () => {
+        if (video.readyState === video.HAVE_ENOUGH_DATA && context) {
+          // Set canvas size based on actual video dimensions
+          setCanvasSize();
+          
+          // Draw video frame to canvas
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          
+          // Get image data for QR detection
+          const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+          
+          // Detect QR code
+          const code = jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: 'dontInvert',
+          });
+
+          if (code) {
+            // QR code found!
+            console.log('QR Code detected:', code.data);
+            console.log('QR Code length:', code.data.length);
+            console.log('QR Code type:', typeof code.data);
+            
+            // Stop camera
+            stream.getTracks().forEach(track => track.stop());
+            
+            // Remove modal
+            document.body.removeChild(modal);
+            
+            // Show success message with the actual data
+            alert(`QR Code Scanned Successfully!\n\nData: ${code.data}`);
+            
+            // Also log to console for debugging
+            console.log('QR Code data:', code.data);
+            
+            return; // Stop detection
+          }
+        }
+        
+        // Continue detection if no QR code found
+        requestAnimationFrame(detectQR);
+      };
+
+      // Start QR detection
+      detectQR();
+
       // Close modal and stop camera when close button is clicked
       closeBtn.onclick = () => {
         stream.getTracks().forEach(track => track.stop());
@@ -131,15 +189,13 @@ export class DashboardComponent {
         }
       };
 
-      // TODO: Implement actual QR code scanning logic here
-      // You can use libraries like jsQR or ZXing for this
-      console.log('Camera opened for QR scanning');
-
     } catch (error) {
       console.error('Error accessing camera:', error);
       alert('Unable to access camera. Please check permissions.');
     }
   }
+
+
 }
 
 
