@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
-import jsQR from 'jsqr';
+import * as jsQR from 'jsqr';
 
 @Component({
   selector: 'app-dashboard',
@@ -142,7 +142,7 @@ export class DashboardComponent {
           const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
           
           // Detect QR code
-          const code = jsQR(imageData.data, imageData.width, imageData.height, {
+          const code = jsQR.default(imageData.data, imageData.width, imageData.height, {
             inversionAttempts: 'dontInvert',
           });
 
