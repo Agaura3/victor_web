@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
+import { HttpService } from '../../common/http.service';
+import { Visitor, VisitStatus, RegistrationType, VisitPurpose } from './visitor.interface';
 import * as jsQR from 'jsqr';
 
 @Component({
@@ -16,7 +18,24 @@ export class DashboardComponent {
   dateTime = '';
   private auth = inject(AuthService);
   private router = inject(Router);
+  private http = inject(HttpService);
+  private cdr = inject(ChangeDetectorRef);
   firstName = '';
+  visitors: Visitor[] = [];
+  loading = false;
+  error = '';
+
+  get totalVisitors(): number {
+    return this.visitors.length;
+  }
+
+  get checkedInVisitors(): number {
+    return this.visitors.filter(v => v.status === VisitStatus.CheckedIn).length;
+  }
+
+  get checkedOutVisitors(): number {
+    return this.visitors.filter(v => v.status === VisitStatus.Completed).length;
+  }
 
   ngOnInit() {
     const now = new Date();
@@ -29,6 +48,101 @@ export class DashboardComponent {
       ' | ' + now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
 
     this.firstName = this.auth.getFirstName() ?? '';
+    this.loadVisitors();
+  }
+
+  loadVisitors() {
+    this.loading = true;
+    this.error = '';
+    
+    this.http.get<Visitor[]>('/Visit/today').subscribe({
+      next: (data) => {
+        this.visitors = data;
+        this.loading = false;
+        this.cdr.detectChanges(); // Force change detection
+      },
+      error: (error) => {
+        console.error('Error loading visitors:', error);
+        this.error = 'Failed to load visitor data';
+        this.loading = false;
+      }
+    });
+  }
+
+  getVisitorName(visitor: Visitor): string {
+    return `${visitor.visitor.firstName} ${visitor.visitor.lastName}`;
+  }
+
+  getVisitorPurpose(visitor: Visitor): string {
+    switch (visitor.purpose) {
+      case VisitPurpose.Meeting:
+        return 'Meeting';
+      case VisitPurpose.Interview:
+        return 'Interview';
+      case VisitPurpose.Maintenance:
+        return 'Maintenance';
+      case VisitPurpose.Delivery:
+        return 'Delivery';
+      case VisitPurpose.Other:
+        return 'Other';
+      default:
+        return 'Unknown';
+    }
+  }
+
+  getVisitorStatus(visitor: Visitor): string {
+    switch (visitor.status) {
+      case VisitStatus.Scheduled:
+        return 'Scheduled';
+      case VisitStatus.CheckedIn:
+        return 'Checked In';
+      case VisitStatus.Completed:
+        return 'Completed';
+      case VisitStatus.Cancelled:
+        return 'Cancelled';
+      case VisitStatus.NoShow:
+        return 'No Show';
+      default:
+        return 'Unknown';
+    }
+  }
+
+  getRegistrationType(visitor: Visitor): string {
+    switch (visitor.registrationType) {
+      case RegistrationType.DirectCheckIn:
+        return 'Direct Check-in';
+      case RegistrationType.PreRegistration:
+        return 'Pre-registration';
+      default:
+        return 'Unknown';
+    }
+  }
+
+  formatTime(timeString: string | null): string {
+    if (!timeString) return 'Not set';
+    const date = new Date(timeString);
+    return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
+  }
+
+  onCheckOut(visitor: Visitor) {
+    // Implement check out functionality
+    console.log('Check out visitor:', visitor.id);
+    // You can add API call here to update visitor status
+    // Only allow check out if visitor is checked in but not completed
+    if (visitor.status === VisitStatus.CheckedIn) {
+      // TODO: Call API to update status to Completed
+      console.log('Processing check out for visitor:', visitor.id);
+    }
+  }
+
+  onCheckIn(visitor: Visitor) {
+    // Implement check in functionality
+    console.log('Check in visitor:', visitor.id);
+    // You can add API call here to update visitor status
+    if (visitor.status === VisitStatus.Scheduled) {
+      // TODO: Call API to update status to CheckedIn
+      console.log('Processing check in for visitor:', visitor.id);
+    }
   }
 
   onLogout() {

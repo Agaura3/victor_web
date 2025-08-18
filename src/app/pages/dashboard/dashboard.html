@@ -16,15 +16,15 @@
   <div class="stats">
     <div class="card total">
       <div class="label">Total Visitors</div>
-      <div class="value">30</div>
+      <div class="value">{{ totalVisitors }}</div>
     </div>
     <div class="card checked-in">
       <div class="label">Checked In</div>
-      <div class="value">12</div>
+      <div class="value">{{ checkedInVisitors }}</div>
     </div>
     <div class="card checked-out">
       <div class="label">Checked Out</div>
-      <div class="value">6</div>
+      <div class="value">{{ checkedOutVisitors }}</div>
     </div>
   </div>
 
@@ -38,13 +38,26 @@
   </div>
 
   <div class="list">
-    <div class="row-item" *ngFor="let i of [1,2,3,4,5,6]">
+    <div class="row-item" *ngFor="let visitor of visitors">
       <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
-      <div class="name">Visitor Name</div>
-      <div class="purpose">Visit Purpose</div>
-      <div class="details">Other Details</div>
+      <div class="name">{{ getVisitorName(visitor) }}</div>
+      <div class="purpose">{{ getVisitorPurpose(visitor) }}</div>
+      <div class="details">{{ visitor.passNo }}</div>
       <div class="time">9:30 AM</div>
-      <div class="action"><button class="btn btn-primary outline">Check Out</button></div>
+      <div class="action">
+        <button 
+          class="btn btn-primary outline" 
+          (click)="onCheckOut(visitor)"
+          *ngIf="visitor.status === 2">
+          Check Out
+        </button>
+        <button 
+          class="btn btn-primary outline" 
+          (click)="onCheckIn(visitor)"
+          *ngIf="visitor.status === 1">
+          Check In
+        </button>
+      </div>
     </div>
   </div>
 </div>
