@@ -105,7 +105,16 @@ export class BookSlotComponent {
 
   private formatScheduledTime(date: string, time: string): string {
     const dateTime = new Date(`${date}T${time}:00`);
-    return dateTime.toISOString();
+    // Format as "YYYY-MM-DD HH:mm:ss.SSS"
+    const year = dateTime.getFullYear();
+    const month = (dateTime.getMonth() + 1 < 10 ? '0' : '') + (dateTime.getMonth() + 1);
+    const day = (dateTime.getDate() < 10 ? '0' : '') + dateTime.getDate();
+    const hours = (dateTime.getHours() < 10 ? '0' : '') + dateTime.getHours();
+    const minutes = (dateTime.getMinutes() < 10 ? '0' : '') + dateTime.getMinutes();
+    const seconds = (dateTime.getSeconds() < 10 ? '0' : '') + dateTime.getSeconds();
+    const milliseconds = (dateTime.getMilliseconds() < 100 ? '0' : '') + (dateTime.getMilliseconds() < 10 ? '0' : '') + dateTime.getMilliseconds();
+    
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}.${milliseconds}`;
   }
 
   private setDefaultTime() {
