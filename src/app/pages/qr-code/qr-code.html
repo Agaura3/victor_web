@@ -1,0 +1,38 @@
+<div class="qr-code-container">
+  <div class="container-fluid h-100">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="logo-section">
+          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        </div>
+      </div>
+    </div>
+    
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <div class="qr-code-area">
+          <div class="qr-title">QR CODE</div>
+          
+          <!-- QR code image with loading and error states -->
+          <div class="qr-image-container">
+            <!-- Loading State -->
+            <div *ngIf="isLoadingQr" class="loading-indicator">
+              <div class="spinner"></div>
+              <p>Loading QR Code...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div *ngIf="hasError" class="error-message">
+              <p>Failed to load QR Code</p>
+              <button class="retry-btn" (click)="retry()">Retry</button>
+            </div>
+            
+            <!-- Success State -->
+            <img *ngIf="qrImageUrl && !hasError" [src]="qrImageUrl" alt="QR Code" class="qr-image" (load)="onImageLoad()" (error)="onImageError()" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img src="assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
+</div>

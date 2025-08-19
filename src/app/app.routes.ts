@@ -32,4 +32,8 @@ export const routes: Routes = [
     path: 'load-qr/:visitId',
     loadComponent: () => import('./pages/load-qr/load-qr').then(m => m.LoadQrComponent)
   },
+  {
+    path: 'qr-code/:visitId',
+    loadComponent: () => import('./pages/qr-code/qr-code').then(m => m.QrCodeComponent)
+  },
 ];
