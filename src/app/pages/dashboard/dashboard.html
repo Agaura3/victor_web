@@ -43,7 +43,7 @@
       <div class="name">{{ getVisitorName(visitor) }}</div>
       <div class="purpose">{{ getVisitorPurpose(visitor) }}</div>
       <div class="details">{{ visitor.passNo }}</div>
-      <div class="time">9:30 AM</div>
+      <div class="time">{{ formatTime(visitor.scheduledTime) }}</div>
       <div class="action">
         <button 
           class="btn btn-primary outline" 
