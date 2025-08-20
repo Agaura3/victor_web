@@ -6,6 +6,12 @@ import { HttpService } from '../../common/http.service';
 import { Visitor, VisitStatus, RegistrationType, VisitPurpose } from './visitor.interface';
 import * as jsQR from 'jsqr';
 
+export enum FilterType {
+  All = 'all',
+  CheckedIn = 'checkedIn',
+  CheckedOut = 'checkedOut'
+}
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -24,6 +30,7 @@ export class DashboardComponent {
   visitors: Visitor[] = [];
   loading = false;
   error = '';
+  selectedFilter: FilterType = FilterType.All;
 
   get totalVisitors(): number {
     return this.visitors.length;
@@ -35,6 +42,33 @@ export class DashboardComponent {
 
   get checkedOutVisitors(): number {
     return this.visitors.filter(v => v.status === VisitStatus.Completed).length;
+  }
+
+  get filteredVisitors(): Visitor[] {
+    switch (this.selectedFilter) {
+      case FilterType.CheckedIn:
+        return this.visitors.filter(v => v.status === VisitStatus.CheckedIn);
+      case FilterType.CheckedOut:
+        return this.visitors.filter(v => v.status === VisitStatus.Completed);
+      default:
+        return this.visitors;
+    }
+  }
+
+  get isAllSelected(): boolean {
+    return this.selectedFilter === FilterType.All;
+  }
+
+  get isCheckedInSelected(): boolean {
+    return this.selectedFilter === FilterType.CheckedIn;
+  }
+
+  get isCheckedOutSelected(): boolean {
+    return this.selectedFilter === FilterType.CheckedOut;
+  }
+
+  onFilterChange(filter: string) {
+    this.selectedFilter = filter as FilterType;
   }
 
   ngOnInit() {

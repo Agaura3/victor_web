@@ -51,21 +51,26 @@
 
   .card {
     background: #fff;
+    color: $dblue;
+    border: 1.5px solid $dblue;
     border-radius: 0.5rem;
     padding: 1rem 1.25rem;
     display: grid;
     align-content: center;
     text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: $dblue; 
+      color: $lbeige; 
+      border: 1.5px solid $lbeige;
+    }
 
     .label { font-weight: 600; font-size: 1.375rem; }
     .value { font-weight: 600; font-size: 2rem; }
   }
 
-  .total { 
-    background: $dblue; 
-    color: $lbeige; 
-    border: 1.5px solid $lbeige;
-  }
 }
 
 .toolbar {
@@ -125,6 +130,40 @@
     border: 1px solid #F3D9A8; 
     color: $lbeige; 
     background: $dblue;
+  }
+}
+
+.filter-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  border: 1px solid $dblue;
+  
+  span {
+    font-weight: 600;
+    color: $dblue;
+    font-size: 1rem;
+  }
+  
+  .btn-secondary.small {
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 1rem;
+    background: $dblue;
+    color: $lbeige;
+    border: 1px solid $lbeige;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: $dblue;
+      transform: translateY(-1px);
+    }
   }
 }
 

@@ -14,15 +14,21 @@
   </div>
 
   <div class="stats">
-    <div class="card total">
+    <div class="card total" 
+         [class.active]="isAllSelected"
+         (click)="onFilterChange('all')">
       <div class="label">Total Visitors</div>
       <div class="value">{{ totalVisitors }}</div>
     </div>
-    <div class="card checked-in">
+    <div class="card checked-in" 
+         [class.active]="isCheckedInSelected"
+         (click)="onFilterChange('checkedIn')">
       <div class="label">Checked In</div>
       <div class="value">{{ checkedInVisitors }}</div>
     </div>
-    <div class="card checked-out">
+    <div class="card checked-out" 
+         [class.active]="isCheckedOutSelected"
+         (click)="onFilterChange('checkedOut')">
       <div class="label">Checked Out</div>
       <div class="value">{{ checkedOutVisitors }}</div>
     </div>
@@ -37,8 +43,13 @@
     <button class="btn btn-primary add" (click)="onAddVisitor()">Add Visitor</button>
   </div>
 
+  <div class="filter-info" *ngIf="selectedFilter !== 'all'">
+    <span>Showing {{ filteredVisitors.length }} of {{ totalVisitors }} visitors</span>
+    <button class="btn btn-secondary small" (click)="onFilterChange('all')">Show All</button>
+  </div>
+
   <div class="list">
-    <div class="row-item" *ngFor="let visitor of visitors">
+    <div class="row-item" *ngFor="let visitor of filteredVisitors">
       <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
       <div class="name-section">
         <div class="name">{{ getVisitorName(visitor) }}</div>
