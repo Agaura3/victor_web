@@ -136,7 +136,7 @@
     font-size: 1.125rem;
     font-weight: 600;
     display: grid;
-    grid-template-columns: auto 1.5fr 1fr 1fr auto auto;
+    grid-template-columns: auto 1fr 1fr auto auto;
     align-items: center;
     gap: 0.5rem;
     background: #fff;
@@ -151,7 +151,23 @@
       img { width: 3.125rem; height: 3.125rem; }
     }
 
-    .name { color: $dblue; }
+    .name-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      color: $dblue; 
+    }
+    
+    .phone { 
+      font-size: 1rem; 
+      font-weight: 600; 
+    }
+    
+    .info-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
     .time { font-weight: 700; }
     .action { justify-self: end; }
   }

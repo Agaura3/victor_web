@@ -40,9 +40,17 @@
   <div class="list">
     <div class="row-item" *ngFor="let visitor of visitors">
       <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
-      <div class="name">{{ getVisitorName(visitor) }}</div>
-      <div class="purpose">{{ getVisitorPurpose(visitor) }}</div>
-      <div class="details">{{ visitor.passNo }}</div>
+      <div class="name-section">
+        <div class="name">{{ getVisitorName(visitor) }}</div>
+        <div class="phone">{{ visitor.visitor.mobile }}</div>
+      </div>
+      <div class="info-section">
+        <div class="purpose">Purpose: {{ getVisitorPurpose(visitor) }}</div>
+        <div class="details">
+          <span *ngIf="visitor.status === 2">Pass No: {{ visitor.passNo }}</span>
+          <span *ngIf="visitor.status !== 2">To Meet: {{ visitor.personToMeet }}</span>
+        </div>
+      </div>
       <div class="time">{{ formatTime(visitor.scheduledTime) }}</div>
       <div class="action">
         <button 
@@ -54,7 +62,7 @@
         <button 
           class="btn btn-primary outline" 
           (click)="onCheckIn(visitor)"
-          *ngIf="visitor.status === 1">
+          *ngIf="visitor.status != 2">
           Check In
         </button>
       </div>
