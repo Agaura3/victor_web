@@ -170,13 +170,8 @@ export class DashboardComponent {
   }
 
   onCheckIn(visitor: Visitor) {
-    // Implement check in functionality
-    console.log('Check in visitor:', visitor.id);
-    // You can add API call here to update visitor status
-    if (visitor.status === VisitStatus.Scheduled) {
-      // TODO: Call API to update status to CheckedIn
-      console.log('Processing check in for visitor:', visitor.id);
-    }
+    // Navigate to check-in page with visitor ID
+    this.router.navigate(['/check-in', visitor.id]);
   }
 
   onLogout() {

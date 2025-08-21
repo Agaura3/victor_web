@@ -3,6 +3,7 @@ import { WelcomeComponent } from './pages/welcome/welcome';
 import { RegisterComponent } from './pages/register/register';
 import { LoginComponent } from './pages/login/login';
 import { BookSlotComponent } from './pages/book-slot/book-slot';
+import { CheckInComponent } from './pages/check-in/check-in';
 import { authGuard } from './common/auth.guard';
 import { roleGuard } from './common/role.guard';
 
@@ -35,5 +36,10 @@ export const routes: Routes = [
   {
     path: 'qr-code/:visitId',
     loadComponent: () => import('./pages/qr-code/qr-code').then(m => m.QrCodeComponent)
+  },
+  {
+    path: 'check-in/:visitId',
+    component: CheckInComponent,
+    canActivate: [authGuard]
   },
 ];
