@@ -175,7 +175,7 @@
     font-size: 1.125rem;
     font-weight: 600;
     display: grid;
-    grid-template-columns: auto 0.7fr 1fr auto auto;
+    grid-template-columns: auto 0.7fr 0.9fr auto auto;
     align-items: center;
     gap: 0.5rem;
     background: #fff;
@@ -195,6 +195,15 @@
       flex-direction: column;
       gap: 0.25rem;
       color: $dblue; 
+      
+      .name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        font-weight: 600;
+        font-size: 1.125rem;
+      }
     }
     
     .phone { 

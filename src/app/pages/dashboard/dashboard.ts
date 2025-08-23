@@ -107,6 +107,14 @@ export class DashboardComponent {
     return `${visitor.visitor.firstName} ${visitor.visitor.lastName}`;
   }
 
+  getTruncatedVisitorName(visitor: Visitor): string {
+    const fullName = this.getVisitorName(visitor);
+    if (fullName.length > 15) {
+      return fullName.substring(0, 12) + '...';
+    }
+    return fullName;
+  }
+
   getVisitorPurpose(visitor: Visitor): string {
     switch (visitor.purpose) {
       case VisitPurpose.Meeting:

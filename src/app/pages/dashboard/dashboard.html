@@ -52,7 +52,7 @@
     <div class="row-item" *ngFor="let visitor of filteredVisitors">
       <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
       <div class="name-section">
-        <div class="name">{{ getVisitorName(visitor) }}</div>
+        <div class="name" [title]="getVisitorName(visitor)">{{ getTruncatedVisitorName(visitor) }}</div>
         <div class="phone">{{ visitor.visitor.mobile }}</div>
       </div>
       <div class="info-section">
