@@ -52,7 +52,11 @@
     <div class="row-item" *ngFor="let visitor of filteredVisitors">
       <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
       <div class="name-section">
-        <div class="name" [title]="getVisitorName(visitor)">{{ getTruncatedVisitorName(visitor) }}</div>
+        <div class="name" 
+             [title]="getVisitorName(visitor)"
+             (click)="onNameClick(visitor)">
+          {{ getTruncatedVisitorName(visitor) }}
+        </div>
         <div class="phone">{{ visitor.visitor.mobile }}</div>
       </div>
       <div class="info-section">
@@ -77,6 +81,19 @@
           Check In
         </button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Name Modal -->
+<div class="name-modal" *ngIf="showNameModal" (click)="closeNameModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Visitor Name</h3>
+      <button class="close-btn" (click)="closeNameModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="full-name">{{ selectedVisitorName }}</p>
     </div>
   </div>
 </div>

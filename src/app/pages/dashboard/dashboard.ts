@@ -31,6 +31,8 @@ export class DashboardComponent {
   loading = false;
   error = '';
   selectedFilter: FilterType = FilterType.All;
+  showNameModal = false;
+  selectedVisitorName = '';
 
   get totalVisitors(): number {
     return this.visitors.length;
@@ -344,6 +346,18 @@ export class DashboardComponent {
     }
   }
 
+  onNameClick(visitor: Visitor) {
+    const fullName = this.getVisitorName(visitor);
+    if (fullName.length > 15) {
+      this.selectedVisitorName = fullName;
+      this.showNameModal = true;
+    }
+  }
+
+  closeNameModal() {
+    this.showNameModal = false;
+    this.selectedVisitorName = '';
+  }
 
 }
 
