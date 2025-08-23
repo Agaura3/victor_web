@@ -15,8 +15,7 @@ export enum VisitPurpose {
   Meeting = 1,
   Interview = 2,
   Maintenance = 3,
-  Delivery = 4,
-  Other = 5
+  Other = 4
 }
 
 export interface VisitorDetails {

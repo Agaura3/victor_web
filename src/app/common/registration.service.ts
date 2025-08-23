@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { VisitPurpose } from '../pages/dashboard/visitor.interface';
 
 export interface RegistrationData {
   phoneNumber: string;
@@ -7,7 +8,7 @@ export interface RegistrationData {
   email: string;
   company: string;
   personToMeet: string;
-  purposeOfVisit: string;
+  purposeOfVisit: VisitPurpose;
   photo: string | null;
 }
 

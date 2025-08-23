@@ -8,6 +8,8 @@ import { NotificationService } from '../../common/notification.service';
 import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
 import { Subject, of } from 'rxjs';
 import { AuthService } from '../../common/auth.service';
+import { VisitPurpose } from '../dashboard/visitor.interface';
+import { VISIT_PURPOSES } from '../../common/constants';
 
 interface Visitor {
   id: string;
@@ -51,7 +53,7 @@ export class RegisterComponent implements OnDestroy {
   email = '';
   company = '';
   personToMeet = '';
-  purposeOfVisit = 'Meeting';
+  purposeOfVisit: VisitPurpose = VisitPurpose.Meeting;
   photo: string | null = null;
   photoUrl: string | null = null;
   isLoadingVisitor = false;
@@ -60,12 +62,13 @@ export class RegisterComponent implements OnDestroy {
   isCameraActive = false;
   stream: MediaStream | null = null;
 
-  purposes = [
-    { label: 'Meeting', value: 'Meeting' },
-    { label: 'Interview', value: 'Interview' },
-    { label: 'Repair & Maintenance', value: 'Repair/Maintenance' },
-    { label: 'Others', value: 'Others' }
-  ];
+  purposes = VISIT_PURPOSES;
+
+  private clearFormFields() {
+    this.firstName = '';
+    this.lastName = '';
+    this.email = '';
+  }
 
   constructor() {
     // Set up phone number change detection with debouncing
@@ -132,13 +135,7 @@ export class RegisterComponent implements OnDestroy {
     // photoUrl is available but we'll keep the existing photo handling logic
   }
 
-  private clearFormFields() {
-    this.firstName = '';
-    this.lastName = '';
-    this.email = '';
-  }
-
-  onPurposeSelect(purpose: string) {
+  onPurposeSelect(purpose: VisitPurpose) {
     this.purposeOfVisit = purpose;
   }
 

@@ -5,6 +5,8 @@ import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { RegistrationService } from '../../common/registration.service';
 import { HttpService } from '../../common/http.service';
+import { VisitPurpose } from '../dashboard/visitor.interface';
+import { VISIT_PURPOSES } from '../../common/constants';
 
 interface VisitRequest {
   Mobile: string;
@@ -93,16 +95,6 @@ export class BookSlotComponent {
     return this.registrationService.getRegistrationData();
   }
 
-  private getPurposeNumber(purpose: string): number {
-    switch (purpose) {
-      case 'Meeting': return 1;
-      case 'Interview': return 2;
-      case 'Repair/Maintenance': return 3;
-      case 'Others': return 4;
-      default: return 1;
-    }
-  }
-
   private formatScheduledTime(date: string, time: string): string {
     const dateTime = new Date(`${date}T${time}:00`);
     // Format as "YYYY-MM-DD HH:mm:ss.SSS"
@@ -171,7 +163,7 @@ export class BookSlotComponent {
       PhotoUrl: registrationData.photo,
       Company: registrationData.company,
       PersonToMeet: registrationData.personToMeet,
-      Purpose: this.getPurposeNumber(registrationData.purposeOfVisit),
+      Purpose: registrationData.purposeOfVisit,
       RegistrationType: 2, // Assuming this is the default value
       ScheduledTime: this.formatScheduledTime(this.selectedDate, this.selectedTime)
     };
