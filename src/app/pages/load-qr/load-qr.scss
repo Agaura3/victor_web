@@ -1,4 +1,5 @@
-@import '../../../styles/variables';
+@use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .load-qr-container {
   min-height: 100vh;
@@ -134,7 +135,7 @@
     transition: all 0.2s ease;
     
     &:hover {
-      background: darken($dblue, 10%);
+      background: color.adjust($dblue, $lightness: -10%);
       transform: translateY(-1px);
     }
   }
@@ -183,9 +184,9 @@
   }
   
   &:hover:not(:disabled) {
-    background: darken($dblue, 10%);
+    background: color.adjust($dblue, $lightness: -10%);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
   }
   
   &:disabled {

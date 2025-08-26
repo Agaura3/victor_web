@@ -1,4 +1,5 @@
-@import '../../../styles/variables';
+@use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .welcome-container {
   height: 100vh;
@@ -138,7 +139,7 @@
   }
   
   &:hover {
-    background: darken($lbeige, 5%);
+    background: color.adjust($lbeige, $lightness: -5%);
     transform: translateY(-1px);
   }
 }

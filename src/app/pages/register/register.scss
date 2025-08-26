@@ -1,4 +1,5 @@
-@import '../../../styles/variables';
+@use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .register-detail-container {
   min-height: 100vh;
@@ -372,7 +373,7 @@
       }
       
       &:hover {
-        background: darken(#dc3545, 10%);
+        background: color.adjust(#dc3545, $lightness: -10%);
         transform: translateY(-1px);
       }
       
@@ -410,7 +411,7 @@
   }
   
   &:hover:not(:disabled) {
-    background: darken($dblue, 10%);
+    background: color.adjust($dblue, $lightness: -10%);
     transform: translateY(-1px);
   }
   
