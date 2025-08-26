@@ -70,4 +70,8 @@ export class LoginComponent {
         }
       });
   }
+
+  navigateToForgotPassword() {
+    this.router.navigate(['/forgot-password']);
+  }
 } 

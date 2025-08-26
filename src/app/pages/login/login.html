@@ -1,37 +1,40 @@
-<div class="login-container">
+<div class="auth-container">
   <div class="container-fluid h-100">
     <div class="row justify-content-center">
       <div class="col-12">
-        <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="auth-logo" />
       </div>
     </div>
     
     <div class="row justify-content-center">
       <div class="col-12">
-        <div class="avatar-wrapper">
-          <img src="assets/avatar.svg" alt="User Avatar" class="avatar" />
+        <div class="auth-avatar-wrapper">
+          <img src="assets/avatar.svg" alt="User Avatar" class="auth-avatar" />
         </div>
       </div>
     </div>
     
     <div class="row justify-content-center">
       <div class="col-12">
-        <h2>Enter Details</h2>
+        <h2 class="auth-heading">Enter Details</h2>
       </div>
     </div>
     
     <div class="row justify-content-center">
       <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
-        <form (submit)="onSubmit($event)" class="login-form">
+        <form (submit)="onSubmit($event)" class="auth-form">
           <label for="name">Email</label>
           <input id="name" name="name" type="email" placeholder="Your Email" [(ngModel)]="email" required class="form-control" />
           <label for="password">Password</label>
           <input id="password" name="password" type="password" placeholder="Your Password" [(ngModel)]="password" required class="form-control" />
-          <div *ngIf="errorMsg != ''" class="error-message alert alert-danger">{{ errorMsg }}</div>
+          <div *ngIf="errorMsg != ''" class="auth-error-message alert alert-danger">{{ errorMsg }}</div>
           <button type="submit" [disabled]="loading" class="btn btn-primary">Sign In</button>
+          <div class="auth-link-container">
+            <a (click)="navigateToForgotPassword()" class="auth-link">Forgot Password?</a>
+          </div>
         </form>
       </div>
     </div>
   </div>
-  <img src="assets/infiniti.svg" alt="Decorative Infiniti" class="bottom-right-img" />
+  <img src="assets/infiniti.svg" alt="Decorative Infiniti" class="auth-bottom-img bottom-right-img" />
 </div> 

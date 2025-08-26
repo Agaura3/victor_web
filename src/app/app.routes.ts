@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { WelcomeComponent } from './pages/welcome/welcome';
 import { RegisterComponent } from './pages/register/register';
 import { LoginComponent } from './pages/login/login';
+import { ForgotPasswordComponent } from './pages/forgot-password';
 import { BookSlotComponent } from './pages/book-slot/book-slot';
 import { CheckInComponent } from './pages/check-in/check-in';
 import { authGuard } from './common/auth.guard';
@@ -12,6 +13,8 @@ export const routes: Routes = [
   { path: 'welcome', component: WelcomeComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', loadComponent: () => import('./pages/reset-password').then(m => m.ResetPasswordComponent) },
   { path: 'book-slot', component: BookSlotComponent },
   {
     path: 'dashboard',

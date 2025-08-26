@@ -1,0 +1,357 @@
+@use '../../styles/variables' as *;
+
+// Common container styles
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $page-background;
+  position: relative;
+  text-align: center;
+  padding: 0;
+}
+
+// Common logo styles
+.auth-logo {
+  width: 280px;
+  max-width: 90%;
+  margin: 80px 0 70px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    width: 240px;
+    margin: 60px auto 50px auto;
+  }
+  
+  @media (max-width: 575px) {
+    width: 200px;
+    margin: 50px auto 40px auto;
+  }
+}
+
+// Common avatar wrapper styles
+.auth-avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  @media (max-width: 575px) {
+    margin-bottom: 12px;
+  }
+}
+
+// Common avatar styles
+.auth-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 12px;
+  
+  @media (max-width: 575px) {
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+  }
+}
+
+// Common heading styles
+.auth-heading {
+  color: #004181;
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  text-align: center;
+  line-height: normal;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 32px;
+    margin-bottom: 28px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+}
+
+// Common form styles
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  gap: 18px;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 20px;
+  
+  @media (max-width: 575px) {
+    gap: 16px;
+    padding: 0 15px;
+  }
+}
+
+// Common label styles
+.auth-form label {
+  align-self: flex-start;
+  font-size: 26px;
+  color: #000;
+  font-weight: 400;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 24px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 22px;
+  }
+}
+
+// Common input styles
+.auth-form input.form-control {
+  font-weight: 400;
+  height: 56px;
+  padding: 17px 24px;
+  align-items: center;
+  width: 100%;
+  border-radius: 74px;
+  border: 0.5px solid #000;
+  background: $tertiary-2;
+  font-size: 16px;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    height: 52px;
+    padding: 15px 20px;
+  }
+  
+  @media (max-width: 575px) {
+    height: 48px;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+  
+  &:focus {
+    outline: 2px solid #003366;
+    border-color: #003366;
+    box-shadow: 0 0 0 0.2rem rgba(0, 51, 102, 0.25);
+  }
+}
+
+// Common button styles
+.auth-form button.btn-primary {
+  max-width: 100%;
+  height: 48px;
+  padding: 13px 68px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #F3D9A8;
+  margin-top: 25px;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  border-radius: 24px;
+  background: $dblue;
+  color: $button-color;
+  transition: all 0.2s ease;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 16px;
+    padding: 12px 50px;
+    height: 44px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 14px;
+    padding: 10px 40px;
+    height: 40px;
+    margin-top: 20px;
+  }
+  
+  &:hover:not(:disabled) {
+    background: #003366;
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// Common error message styles
+.auth-error-message.alert-danger {
+  font-size: 14px;
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 20px;
+  
+  @media (max-width: 575px) {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+// Common success message styles
+.auth-success-message.alert-success {
+  font-size: 14px;
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 20px;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+  
+  @media (max-width: 575px) {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+// Common link styles
+.auth-link {
+  color: $dblue;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  
+  @media (max-width: 575px) {
+    font-size: 14px;
+  }
+  
+  &:hover {
+    color: #003366;
+    text-decoration: underline;
+  }
+}
+
+// Common link container styles
+.auth-link-container {
+  margin-top: 16px;
+  text-align: center;
+  
+  @media (max-width: 575px) {
+    margin-top: 12px;
+  }
+}
+
+// Common bottom image styles
+.auth-bottom-img {
+  z-index: 0;
+}
+
+// Common loading spinner styles
+.auth-loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  
+  p {
+    color: #004181;
+    font-size: 16px;
+    margin: 0;
+    
+    @media (max-width: 575px) {
+      font-size: 14px;
+    }
+  }
+}
+
+.auth-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid $dblue;
+  border-radius: 50%;
+  animation: auth-spin 1s linear infinite;
+  
+  @media (max-width: 575px) {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+  }
+}
+
+@keyframes auth-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Common token validation styles
+.auth-token-validation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  
+  @media (max-width: 575px) {
+    gap: 16px;
+    padding: 15px;
+  }
+}
+
+// Common success container styles
+.auth-success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  text-align: center;
+  
+  @media (max-width: 575px) {
+    gap: 20px;
+    padding: 15px;
+  }
+  
+  // Ensure buttons in success container have the same styling as form buttons
+  button.btn-primary {
+    max-width: 100%;
+    height: 48px;
+    padding: 13px 68px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #F3D9A8;
+    margin-top: 25px;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 24px;
+    background: $dblue;
+    color: $button-color;
+    transition: all 0.2s ease;
+    
+    @media (min-width: 576px) and (max-width: 767px) {
+      font-size: 16px;
+      padding: 12px 50px;
+      height: 44px;
+    }
+    
+    @media (max-width: 575px) {
+      font-size: 14px;
+      padding: 10px 40px;
+      height: 40px;
+      margin-top: 20px;
+    }
+    
+    &:hover:not(:disabled) {
+      background: #003366;
+      transform: translateY(-1px);
+    }
+    
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+}
