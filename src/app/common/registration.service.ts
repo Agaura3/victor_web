@@ -10,6 +10,11 @@ export interface RegistrationData {
   personToMeet: string;
   purposeOfVisit: VisitPurpose;
   photo: string | null;
+  photoUrl: string | null;
+  registrationType: number;
+  otherPurposeOfVisit: string;
+  role: string;
+  notes: string;
 }
 
 @Injectable({

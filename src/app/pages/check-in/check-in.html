@@ -11,30 +11,6 @@
     <div class="row justify-content-center">
       <div class="col-12 col-sm-10 col-md-8 col-lg-6 form-container-centered">
         <form (ngSubmit)="onSubmit()" autocomplete="off" class="check-in-form">
-          <label class="form-label">Additional Info
-            <input type="text" [(ngModel)]="additionalInfo" name="additionalInfo" placeholder="Type Here" 
-              required class="form-control" />
-          </label>
-
-          <label class="form-label">Role / Position
-            <input type="text" [(ngModel)]="rolePosition" name="rolePosition" placeholder="Type Here" 
-              required class="form-control" />
-          </label>
-
-          <div class="duration-section">
-            <label class="form-label">Duration</label>
-            <div class="duration-inputs">
-              <div class="duration-field">
-                <input type="datetime-local" [(ngModel)]="duration.start" name="durationStart" 
-                  required class="form-control" />
-              </div>
-              <div class="duration-field">
-                <input type="datetime-local" [(ngModel)]="duration.end" name="durationEnd" 
-                  required class="form-control" />
-              </div>
-            </div>
-          </div>
-
           <div class="signature-section">
             <label class="form-label">Signature</label>
             <div class="signature-canvas-container">

@@ -25,9 +25,6 @@ export class CheckInComponent implements OnInit, AfterViewInit {
   visitId: string = '';
 
   // Form fields
-  additionalInfo: string = '';
-  rolePosition: string = '';
-  duration: { start: string; end: string } = { start: '', end: '' };
   signature: string = '';
   passNo: string = '';
 
@@ -161,21 +158,6 @@ export class CheckInComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit() {
-    if (!this.additionalInfo.trim()) {
-      this.notificationService.error('Additional Info is required');
-      return;
-    }
-    
-    if (!this.rolePosition.trim()) {
-      this.notificationService.error('Role/Position is required');
-      return;
-    }
-    
-    if (!this.duration.start || !this.duration.end) {
-      this.notificationService.error('Duration is required');
-      return;
-    }
-    
     if (!this.signature) {
       this.notificationService.error('Signature is required');
       return;
@@ -189,9 +171,6 @@ export class CheckInComponent implements OnInit, AfterViewInit {
     // Prepare data for submission
     const checkInData = {
       visitId: this.visitId,
-      additionalInfo: this.additionalInfo,
-      rolePosition: this.rolePosition,
-      duration: this.duration,
       signature: this.signature,
       passNo: this.passNo,
       checkInTime: new Date().toISOString()

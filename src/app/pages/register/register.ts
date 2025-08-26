@@ -56,6 +56,9 @@ export class RegisterComponent implements OnDestroy {
   purposeOfVisit: VisitPurpose = VisitPurpose.Meeting;
   photo: string | null = null;
   photoUrl: string | null = null;
+  role = '';
+  notes = '';
+  otherPurposeOfVisit = '';
   isLoadingVisitor = false;
 
   // Camera related properties
@@ -68,6 +71,9 @@ export class RegisterComponent implements OnDestroy {
     this.firstName = '';
     this.lastName = '';
     this.email = '';
+    this.role = '';
+    this.notes = '';
+    this.otherPurposeOfVisit = '';
   }
 
   constructor() {
@@ -331,6 +337,15 @@ export class RegisterComponent implements OnDestroy {
       return;
     }
 
+    // Validate otherPurposeOfVisit when purpose is "Other"
+    if (this.purposeOfVisit === VisitPurpose.Other) {
+      const otherPurposeValue = String(this.otherPurposeOfVisit || '').trim();
+      if (!otherPurposeValue) {
+        this.notificationService.error('Please specify the purpose of visit when selecting "Other"');
+        return;
+      }
+    }
+
     // Validate phone number format (10 digits)
     const phoneNumberStr = String(this.phoneNumber);
     if (!/^\d{10}$/.test(phoneNumberStr)) {
@@ -356,7 +371,10 @@ export class RegisterComponent implements OnDestroy {
       personToMeet: this.personToMeet,
       purposeOfVisit: this.purposeOfVisit,
       photo: this.photo,
-      photoUrl: this.photoUrl
+      photoUrl: this.photoUrl,
+      role: this.role,
+      notes: this.notes,
+      otherPurposeOfVisit: this.otherPurposeOfVisit
     };
     
     this.registrationService.setRegistrationData(registrationData);

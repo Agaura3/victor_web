@@ -18,7 +18,10 @@ interface VisitRequest {
   PersonToMeet: string;
   Purpose: number;
   RegistrationType: number;
+  OtherPurposeOfVisit: string;
   ScheduledTime: string;
+  Role: string;
+  Notes: string;
 }
 
 interface VisitResponse {
@@ -164,21 +167,24 @@ export class BookSlotComponent {
       Company: registrationData.company,
       PersonToMeet: registrationData.personToMeet,
       Purpose: registrationData.purposeOfVisit,
-      RegistrationType: 2, // Assuming this is the default value
-      ScheduledTime: this.formatScheduledTime(this.selectedDate, this.selectedTime)
+      RegistrationType: registrationData.registrationType || 2,
+      OtherPurposeOfVisit: registrationData.otherPurposeOfVisit || '',
+      ScheduledTime: this.formatScheduledTime(this.selectedDate, this.selectedTime),
+      Role: registrationData.role || '',
+      Notes: registrationData.notes || ''
     };
 
     console.log('Sending visit request:', requestData);
     this.isBooking = true;
 
     this.httpService.post<VisitResponse>('/visit/visitor-and-visit', requestData).subscribe({
-      next: (response) => {
+      next: (response: VisitResponse) => {
         console.log('Visit booking successful:', response);
         this.isBooking = false;
         // Navigate to load-qr page with visitId
         this.router.navigate(['/load-qr', response.visitId]);
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Visit booking failed:', error);
         this.isBooking = false;
         // Handle error - could show user-friendly message

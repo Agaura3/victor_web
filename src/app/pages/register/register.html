@@ -58,6 +58,20 @@
             </div>
           </div>
 
+          <div *ngIf="purposeOfVisit === 4">
+            <input type="text" [(ngModel)]="otherPurposeOfVisit" name="otherPurposeOfVisit" placeholder="Please specify other purpose of visit" class="form-control" />
+          </div>
+
+          <div *ngIf="purposeOfVisit === 2">
+            <label class="form-label">Role / Position
+              <input type="text" [(ngModel)]="role" name="role" placeholder="Type Here" class="form-control" />
+            </label>
+          </div>
+
+          <label class="form-label">Additional Info
+            <input type="text" [(ngModel)]="notes" name="notes" placeholder="Type Here" class="form-control" />
+          </label>
+
           <div class="photo-section">
             <label class="form-label">
               Photo (Upload your photo / Gov ID)
