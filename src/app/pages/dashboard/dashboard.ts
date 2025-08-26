@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
 import { HttpService } from '../../common/http.service';
+import { NotificationService } from '../../common/notification.service';
+import { ToastNotificationComponent } from '../../common/toast-notification.component';
 import { Visitor, VisitStatus, RegistrationType, VisitPurpose } from './visitor.interface';
 import * as jsQR from 'jsqr';
 
@@ -15,7 +17,7 @@ export enum FilterType {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ToastNotificationComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
@@ -25,6 +27,7 @@ export class DashboardComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
   private http = inject(HttpService);
+  private notificationService = inject(NotificationService);
   private cdr = inject(ChangeDetectorRef);
   firstName = '';
   visitors: Visitor[] = [];
@@ -195,7 +198,7 @@ export class DashboardComponent {
     try {
       // Check if the browser supports getUserMedia
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Camera access is not supported in this browser');
+        this.notificationService.error('Camera access is not supported in this browser');
         return;
       }
 
@@ -309,8 +312,16 @@ export class DashboardComponent {
             // Remove modal
             document.body.removeChild(modal);
             
-            // Show success message with the actual data
-            alert(`QR Code Scanned Successfully!\n\nData: ${code.data}`);
+            // Search for visitor using the scanned QR code
+            const visitorId = this.findVisitorByQRCode(code.data);
+            
+            if (visitorId) {
+              // Navigate to check-in page with the found visitor ID
+              this.router.navigate(['/check-in', visitorId]);
+            } else {
+              // Show message that visitor was not found
+              this.notificationService.error(`QR Code scanned but no matching visitor found for: ${code.data}`);
+            }
             
             // Also log to console for debugging
             console.log('QR Code data:', code.data);
@@ -342,7 +353,7 @@ export class DashboardComponent {
 
     } catch (error) {
       console.error('Error accessing camera:', error);
-      alert('Unable to access camera. Please check permissions.');
+      this.notificationService.error('Unable to access camera. Please check permissions.');
     }
   }
 
@@ -358,6 +369,46 @@ export class DashboardComponent {
     this.showNameModal = false;
     this.selectedVisitorName = '';
   }
+
+  /**
+   * Search for a visitor by QR code input
+   * @param qrCodeInput - The QR code string to search for
+   * @returns The visitor ID if found, null otherwise
+   */
+  findVisitorByQRCode(qrCodeInput: string): string | null {
+    if (!qrCodeInput || !this.visitors || this.visitors.length === 0) {
+      return null;
+    }
+
+    // Trim whitespace and convert to lowercase for case-insensitive comparison
+    const normalizedInput = qrCodeInput.trim().toLowerCase();
+    
+    // Search through visitors array
+    const matchingVisitor = this.visitors.find(visitor => {
+      // Check if the visitor has a QR code and it matches the input
+      if (visitor.qrCode && visitor.qrCode.toLowerCase() === normalizedInput) {
+        return true;
+      }
+      
+      // Also check if the visitor ID matches (in case QR code contains visitor ID)
+      if (visitor.visitorId && visitor.visitorId.toLowerCase() === normalizedInput) {
+        return true;
+      }
+      
+      // Check if the pass number matches (if available)
+      if (visitor.passNo && visitor.passNo.toLowerCase() === normalizedInput) {
+        return true;
+      }
+      
+      return false;
+    });
+
+    return matchingVisitor ? matchingVisitor.id : null;
+  }
+
+
+
+  
 
 }
 

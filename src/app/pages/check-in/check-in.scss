@@ -129,9 +129,9 @@
 }
 
 .clear-signature-btn {
-  background: #f8f9fa;
+  background: $dblue;
   border: 1px solid #dee2e6;
-  color: #6c757d;
+  color: #FFF;
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-size: 0.9rem;
@@ -157,9 +157,9 @@
 }
 
 .cancel-btn {
-  background: #6c757d;
-  border: none;
-  color: white;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
   padding: 0.75rem 2rem;
   border-radius: 74px;
   font-size: 1.125rem;
@@ -218,7 +218,6 @@
 .btn {
   cursor: pointer;
   transition: all 0.2s ease;
-  border: none;
   outline: none;
   
   &:disabled {
