@@ -1,6 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../common/auth.service';
 import { HttpService } from '../../common/http.service';
 import { BottomNavigationComponent } from '../../common/bottom-navigation';
@@ -17,87 +18,25 @@ interface DashboardStats {
   overdueVisits: number;
 }
 
+interface ReportConfig {
+  name: string;
+  apiEndpoint: string;
+  description: string;
+  buttonText: string;
+}
+
 @Component({
   selector: 'app-reports',
   standalone: true,
-  imports: [CommonModule, BottomNavigationComponent, ToastNotificationComponent],
-  template: `
-    <div class="reports-container">
-      <div class="header">
-        <div class="left">
-          <div class="greeting">{{ greeting }}</div>
-          <div class="datetime">{{ dateTime }}</div>
-        </div>
-        <div class="center">
-          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery" class="brand" />
-        </div>
-        <div class="right">
-          <div class="welcome">Hi, {{ firstName || 'User' }}</div>
-          <button class="btn btn-secondary small" (click)="onLogout()">Log Out</button>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="card total">
-          <div class="label">Total Visitors</div>
-          <div class="value">{{ stats?.totalVisitors || 0 }}</div>
-        </div>
-        <div class="card today">
-          <div class="label">Today's Visits</div>
-          <div class="value">{{ stats?.todayVisits || 0 }}</div>
-        </div>
-        <div class="card week">
-          <div class="label">This Week</div>
-          <div class="value">{{ stats?.thisWeekVisits || 0 }}</div>
-        </div>
-        <div class="card month">
-          <div class="label">This Month</div>
-          <div class="value">{{ stats?.thisMonthVisits || 0 }}</div>
-        </div>
-        <div class="card checked-in">
-          <div class="label">Checked In Today</div>
-          <div class="value">{{ stats?.checkedInToday || 0 }}</div>
-        </div>
-        <div class="card completed">
-          <div class="label">Completed Today</div>
-          <div class="value">{{ stats?.completedToday || 0 }}</div>
-        </div>
-        <div class="card pending">
-          <div class="label">Pending Visits</div>
-          <div class="value">{{ stats?.pendingVisits || 0 }}</div>
-        </div>
-        <div class="card overdue">
-          <div class="label">Overdue Visits</div>
-          <div class="value">{{ stats?.overdueVisits || 0 }}</div>
-        </div>
-      </div>
-
-      <div class="loading-container" *ngIf="loading">
-        <div class="loading-spinner"></div>
-        <p>Loading dashboard statistics...</p>
-      </div>
-
-      <div class="error-container" *ngIf="error">
-        <div class="error-content">
-          <h3>Error Loading Reports</h3>
-          <p>{{ error }}</p>
-          <button class="btn btn-primary" (click)="loadDashboardStats()">Retry</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Toast Notifications -->
-    <app-toast-notification></app-toast-notification>
-
-    <!-- Bottom Navigation -->
-    <app-bottom-navigation></app-bottom-navigation>
-  `,
+  imports: [CommonModule, FormsModule, BottomNavigationComponent, ToastNotificationComponent],
+  templateUrl: './reports.html',
   styleUrl: './reports.scss'
 })
 export class ReportsComponent implements OnInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private http = inject(HttpService);
+  private cdr = inject(ChangeDetectorRef);
   
   greeting = 'GOOD MORNING!';
   dateTime = '';
@@ -105,10 +44,65 @@ export class ReportsComponent implements OnInit {
   stats: DashboardStats | null = null;
   loading = false;
   error: string | null = null;
+  
+  // Date picker properties
+  startDate: string = '';
+  endDate: string = '';
+  today: string = new Date().toISOString().split('T')[0];
+  
+  // Report download properties
+  downloadingReports: string[] = [];
+  
+  availableReports: ReportConfig[] = [
+    {
+      name: 'Visit Trends',
+      apiEndpoint: '/reporting/visit-trends',
+      description: 'Comprehensive visit trend for each date for the selected date range',
+      buttonText: 'Download CSV'
+    },
+    {
+      name: 'Visit Summary Report',
+      apiEndpoint: '/reporting/visit-summary',
+      description: 'Summary of all visits with duration, status, and completion rates',
+      buttonText: 'Download CSV'
+    },
+    {
+      name: 'Check-in/Check-out Report',
+      apiEndpoint: '/reporting/checkin-checkout',
+      description: 'Detailed timeline of visitor check-ins and check-outs',
+      buttonText: 'Download CSV'
+    },
+    {
+      name: 'Purpose Analysis Report',
+      apiEndpoint: '/reporting/purpose-analysis',
+      description: 'Analysis of visit purposes and meeting outcomes',
+      buttonText: 'Download CSV'
+    },
+    {
+      name: 'Overdue Visits Report',
+      apiEndpoint: '/reporting/overdue-visits',
+      description: 'List of overdue visits with escalation details',
+      buttonText: 'Download CSV'
+    },
+    {
+      name: 'Daily Activity Report',
+      apiEndpoint: '/reporting/daily-activity',
+      description: 'Daily visitor activity summary and trends',
+      buttonText: 'Download CSV'
+    }
+  ];
 
   ngOnInit() {
     this.updateDateTime();
     this.firstName = this.auth.getFirstName() ?? '';
+    
+    // Set default date range to last 30 days
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    this.startDate = thirtyDaysAgo.toISOString().split('T')[0];
+    this.endDate = this.today;
+    
+    // Load dashboard stats
     this.loadDashboardStats();
     
     // Update time every minute
@@ -131,18 +125,63 @@ export class ReportsComponent implements OnInit {
   loadDashboardStats() {
     this.loading = true;
     this.error = null;
+    this.cdr.detectChanges();
     
     this.http.get<DashboardStats>('/reporting/dashboard-stats').subscribe({
       next: (data) => {
         this.stats = data;
         this.loading = false;
+        this.error = null;
+        
+        // Force change detection
+        setTimeout(() => {
+          this.cdr.detectChanges();
+        }, 0);
       },
       error: (err) => {
         this.error = 'Failed to load dashboard statistics. Please try again.';
         this.loading = false;
-        console.error('Error loading dashboard stats:', err);
+        this.stats = null;
+        
+        // Force change detection
+        setTimeout(() => {
+          this.cdr.detectChanges();
+        }, 0);
       }
     });
+  }
+
+  downloadReport(report: ReportConfig) {
+    if (!this.startDate || !this.endDate) {
+      return;
+    }
+
+    this.downloadingReports.push(report.apiEndpoint);
+    
+    const params = `?startDate=${this.startDate}&endDate=${this.endDate}`;
+    const url = `${report.apiEndpoint}${params}`;
+    
+    this.http.getBlob(url).subscribe({
+      next: (blob) => {
+        this.createAndDownloadFile(blob, `${report.name.replace(/\s+/g, '_')}_${this.startDate}_to_${this.endDate}.csv`);
+        this.downloadingReports = this.downloadingReports.filter(r => r !== report.apiEndpoint);
+      },
+      error: (err) => {
+        this.downloadingReports = this.downloadingReports.filter(r => r !== report.apiEndpoint);
+        // You could add toast notification here for error
+      }
+    });
+  }
+
+  private createAndDownloadFile(blob: Blob, filename: string) {
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
   }
 
   onLogout() {
