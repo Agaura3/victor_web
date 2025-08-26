@@ -126,8 +126,8 @@ export class DashboardComponent {
         return 'Meeting';
       case VisitPurpose.Interview:
         return 'Interview';
-      case VisitPurpose.Maintenance:
-        return 'Maintenance';
+      case VisitPurpose.Service:
+        return 'Service';
       case VisitPurpose.Other:
         return 'Other';
       default:

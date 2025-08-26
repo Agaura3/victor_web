@@ -14,7 +14,7 @@ export enum VisitStatus {
 export enum VisitPurpose {
   Meeting = 1,
   Interview = 2,
-  Maintenance = 3,
+  Service = 3,
   Other = 4
 }
 

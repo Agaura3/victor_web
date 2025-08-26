@@ -8,7 +8,7 @@ export interface PurposeOption {
 export const VISIT_PURPOSES: PurposeOption[] = [
   { label: 'Meeting', value: VisitPurpose.Meeting },
   { label: 'Interview', value: VisitPurpose.Interview },
-  { label: 'Repair & Maintenance', value: VisitPurpose.Maintenance },
+  { label: 'Service', value: VisitPurpose.Service },
   { label: 'Other', value: VisitPurpose.Other }
 ];
 
