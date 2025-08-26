@@ -76,8 +76,9 @@ export class DashboardComponent implements OnDestroy {
       filtered = filtered.filter(visitor => {
         const fullName = `${visitor.visitor.firstName} ${visitor.visitor.lastName}`.toLowerCase();
         const mobile = visitor.visitor.mobile.toLowerCase();
+        const passNo = (visitor.passNo || '').toLowerCase();
         
-        return fullName.includes(query) || mobile.includes(query);
+        return fullName.includes(query) || mobile.includes(query) || passNo.includes(query);
       });
     }
     
@@ -208,14 +209,30 @@ export class DashboardComponent implements OnDestroy {
   }
 
   onCheckOut(visitor: Visit) {
-    // Implement check out functionality
-    console.log('Check out visitor:', visitor.id);
-    // You can add API call here to update visitor status
     // Only allow check out if visitor is checked in but not completed
-    if (visitor.status === VisitStatus.CheckedIn) {
-      // TODO: Call API to update status to Completed
-      console.log('Processing check out for visitor:', visitor.id);
+    if (visitor.status !== VisitStatus.CheckedIn) {
+      this.notificationService.error('Visitor must be checked in to perform checkout');
+      return;
     }
+
+    this.loading = true;
+    
+    // Call checkout API
+    this.http.post<any>(`/Visit/${visitor.id}/checkout`, {}).subscribe({
+      next: (response) => {
+        // Update the visit status to Completed
+        visitor.status = VisitStatus.Completed;
+        visitor.checkOutTime = new Date().toISOString();
+        
+        this.notificationService.success('Visitor checked out successfully');
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.notificationService.error('Failed to check out visitor. Please try again.');
+        this.loading = false;
+      }
+    });
   }
 
   onCheckIn(visitor: Visit) {

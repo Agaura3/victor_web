@@ -80,16 +80,22 @@ export class CheckInComponent implements OnInit, AfterViewInit {
   onMouseDown(event: MouseEvent) {
     this.isDrawing = true;
     const rect = this.canvas.getBoundingClientRect();
-    this.lastX = event.clientX - rect.left;
-    this.lastY = event.clientY - rect.top;
+    const scaleX = this.canvas.width / rect.width;
+    const scaleY = this.canvas.height / rect.height;
+    
+    this.lastX = (event.clientX - rect.left) * scaleX;
+    this.lastY = (event.clientY - rect.top) * scaleY;
   }
 
   onMouseMove(event: MouseEvent) {
     if (!this.isDrawing) return;
     
     const rect = this.canvas.getBoundingClientRect();
-    const currentX = event.clientX - rect.left;
-    const currentY = event.clientY - rect.top;
+    const scaleX = this.canvas.width / rect.width;
+    const scaleY = this.canvas.height / rect.height;
+    
+    const currentX = (event.clientX - rect.left) * scaleX;
+    const currentY = (event.clientY - rect.top) * scaleY;
     
     this.ctx.beginPath();
     this.ctx.moveTo(this.lastX, this.lastY);
@@ -109,8 +115,11 @@ export class CheckInComponent implements OnInit, AfterViewInit {
     event.preventDefault();
     const touch = event.touches[0];
     const rect = this.canvas.getBoundingClientRect();
-    this.lastX = touch.clientX - rect.left;
-    this.lastY = touch.clientY - rect.top;
+    const scaleX = this.canvas.width / rect.width;
+    const scaleY = this.canvas.height / rect.height;
+    
+    this.lastX = (touch.clientX - rect.left) * scaleX;
+    this.lastY = (touch.clientY - rect.top) * scaleY;
     this.isDrawing = true;
   }
 
@@ -120,8 +129,11 @@ export class CheckInComponent implements OnInit, AfterViewInit {
     
     const touch = event.touches[0];
     const rect = this.canvas.getBoundingClientRect();
-    const currentX = touch.clientX - rect.left;
-    const currentY = touch.clientY - rect.top;
+    const scaleX = this.canvas.width / rect.width;
+    const scaleY = this.canvas.height / rect.height;
+    
+    const currentX = (touch.clientX - rect.left) * scaleX;
+    const currentY = (touch.clientY - rect.top) * scaleY;
     
     this.ctx.beginPath();
     this.ctx.moveTo(this.lastX, this.lastY);

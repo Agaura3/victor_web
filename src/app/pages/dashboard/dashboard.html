@@ -49,10 +49,10 @@
       <input 
         #searchInput
         type="text" 
-        placeholder="Search here..." 
+        placeholder="Search by name, mobile, or pass number..." 
         (keyup.enter)="onSearch(searchInput.value)"
         (input)="onSearch(searchInput.value)"
-        aria-label="Search visitors by name or mobile number"
+        aria-label="Search visitors by name, mobile number, or pass number"
         autocomplete="off" />
       <button 
         *ngIf="searchQuery" 
@@ -69,7 +69,7 @@
 
   <div class="filter-info" *ngIf="selectedFilter !== 'all' || searchQuery">
     <span *ngIf="selectedFilter !== 'all'">Showing {{ filteredVisitors.length }} of {{ totalVisitors }} visitors</span>
-    <span *ngIf="searchQuery">Search results: {{ filteredVisitors.length }} visitors found</span>
+    <span *ngIf="searchQuery">Search results: {{ filteredVisitors.length }} visitors found (searching by name, mobile, or pass number)</span>
     <button class="btn btn-secondary small" (click)="onFilterChange('all'); clearSearch(); searchInput.value = ''">Show All</button>
   </div>
 
@@ -96,14 +96,22 @@
         <button 
           class="btn btn-primary outline" 
           (click)="onCheckOut(visitor)"
+          [disabled]="loading"
           *ngIf="visitor.status === 2">
-          Check Out
+          {{ loading ? 'Checking Out...' : 'Check Out' }}
         </button>
         <button 
           class="btn btn-primary outline" 
           (click)="onCheckIn(visitor)"
-          *ngIf="visitor.status != 2">
+          [disabled]="loading"
+          *ngIf="visitor.status == 1">
           Check In
+        </button>
+        <button 
+          class="btn btn-primary outline" 
+          disabled
+          *ngIf="visitor.status === 3">
+          Completed
         </button>
       </div>
     </div>
