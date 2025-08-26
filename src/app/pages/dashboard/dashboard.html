@@ -35,17 +35,42 @@
   </div>
 
   <div class="toolbar">
-    <div class="search">
-      <img src="assets/search.svg" alt="search" class="search-icon" />
-      <input type="text" placeholder="Search here..." />
+    <div class="search" [class.search-active]="searchQuery">
+      <img 
+        src="assets/search.svg" 
+        alt="search" 
+        class="search-icon" 
+        (click)="onSearchIconClick(searchInput)"
+        (keydown.enter)="onSearchIconClick(searchInput)"
+        (keydown.space)="onSearchIconClick(searchInput)"
+        role="button"
+        tabindex="0"
+        title="Click to search or focus input field" />
+      <input 
+        #searchInput
+        type="text" 
+        placeholder="Search here..." 
+        (keyup.enter)="onSearch(searchInput.value)"
+        (input)="onSearch(searchInput.value)"
+        aria-label="Search visitors by name or mobile number"
+        autocomplete="off" />
+      <button 
+        *ngIf="searchQuery" 
+        class="clear-search" 
+        (click)="clearSearch(); searchInput.value = ''"
+        title="Clear search"
+        aria-label="Clear search">
+        ✕
+      </button>
       <img src="assets/scan.svg" alt="scan" class="scan-icon" (click)="onScanQR()" />
     </div>
     <button class="btn btn-primary add" (click)="onAddVisitor()">Add Visitor</button>
   </div>
 
-  <div class="filter-info" *ngIf="selectedFilter !== 'all'">
-    <span>Showing {{ filteredVisitors.length }} of {{ totalVisitors }} visitors</span>
-    <button class="btn btn-secondary small" (click)="onFilterChange('all')">Show All</button>
+  <div class="filter-info" *ngIf="selectedFilter !== 'all' || searchQuery">
+    <span *ngIf="selectedFilter !== 'all'">Showing {{ filteredVisitors.length }} of {{ totalVisitors }} visitors</span>
+    <span *ngIf="searchQuery">Search results: {{ filteredVisitors.length }} visitors found</span>
+    <button class="btn btn-secondary small" (click)="onFilterChange('all'); clearSearch(); searchInput.value = ''">Show All</button>
   </div>
 
   <div class="list">
@@ -80,6 +105,16 @@
           *ngIf="visitor.status != 2">
           Check In
         </button>
+      </div>
+    </div>
+    
+    <!-- No results message -->
+    <div class="no-results" *ngIf="searchQuery && filteredVisitors.length === 0">
+      <div class="no-results-content">
+        <img src="assets/search.svg" alt="search" class="no-results-icon" />
+        <h3>No visitors found</h3>
+        <p>No visitors match your search for "{{ searchQuery }}"</p>
+        <button class="btn btn-secondary" (click)="clearSearch(); searchInput.value = ''">Clear Search</button>
       </div>
     </div>
   </div>

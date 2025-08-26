@@ -88,11 +88,23 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     border: 1px solid #000;
     gap: 0.75rem;
+    transition: all 0.2s ease;
+    
+    &.search-active {
+      border-color: $dblue;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
 
     .search-icon {
       flex-shrink: 0;
       width: 32px;
       height: 32px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      
+      &:hover {
+        transform: scale(1.1);
+      }
     }
 
     input {
@@ -103,9 +115,36 @@
       background: transparent;
       font-size: 1rem;
       color: #333;
+      transition: all 0.2s ease;
       
       &::placeholder {
         color: #666;
+      }
+      
+      &:focus {
+        color: $dblue;
+      }
+    }
+    
+    .clear-search {
+      background: #f0f0f0;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      
+      &:hover {
+        background: #e0e0e0;
+        color: #333;
+        transform: scale(1.1);
       }
     }
     
@@ -299,6 +338,56 @@
         font-weight: 600;
         text-align: center;
         word-break: break-word;
+      }
+    }
+  }
+}
+
+/* No Results Message */
+.no-results {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  
+  .no-results-content {
+    text-align: center;
+    max-width: 400px;
+    
+    .no-results-icon {
+      width: 64px;
+      height: 64px;
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      color: $dblue;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+    
+    p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.5;
+    }
+    
+    .btn-secondary {
+      background: $dblue;
+      color: $lbeige;
+      border: 1px solid $lbeige;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background: darken($dblue, 10%);
+        transform: translateY(-1px);
       }
     }
   }

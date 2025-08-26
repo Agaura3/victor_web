@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
@@ -7,6 +7,7 @@ import { NotificationService } from '../../common/notification.service';
 import { ToastNotificationComponent } from '../../common/toast-notification.component';
 import { Visit, VisitStatus, RegistrationType, VisitPurpose } from './visit.interface';
 import * as jsQR from 'jsqr';
+import { Subject, debounceTime, takeUntil } from 'rxjs';
 
 export enum FilterType {
   All = 'all',
@@ -21,7 +22,7 @@ export enum FilterType {
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnDestroy {
   greeting = 'GOOD MORNING!';
   dateTime = '';
   private auth = inject(AuthService);
@@ -29,6 +30,7 @@ export class DashboardComponent {
   private http = inject(HttpService);
   private notificationService = inject(NotificationService);
   private cdr = inject(ChangeDetectorRef);
+  private destroy$ = new Subject<void>();
   firstName = '';
   visitors: Visit[] = [];
   loading = false;
@@ -36,6 +38,8 @@ export class DashboardComponent {
   selectedFilter: FilterType = FilterType.All;
   showNameModal = false;
   selectedVisitorName = '';
+  searchQuery = ''; // Add search query property
+  private searchSubject = new Subject<string>();
 
   get totalVisitors(): number {
     return this.visitors.length;
@@ -50,14 +54,33 @@ export class DashboardComponent {
   }
 
   get filteredVisitors(): Visit[] {
+    let filtered = this.visitors;
+    
+    // Apply status filter first
     switch (this.selectedFilter) {
       case FilterType.CheckedIn:
-        return this.visitors.filter(v => v.status === VisitStatus.CheckedIn);
+        filtered = filtered.filter(v => v.status === VisitStatus.CheckedIn);
+        break;
       case FilterType.CheckedOut:
-        return this.visitors.filter(v => v.status === VisitStatus.Completed);
+        filtered = filtered.filter(v => v.status === VisitStatus.Completed);
+        break;
       default:
-        return this.visitors;
+        // Keep all visitors for 'all' filter
+        break;
     }
+    
+    // Apply search filter if there's a search query
+    if (this.searchQuery && this.searchQuery.trim()) {
+      const query = this.searchQuery.trim().toLowerCase();
+      filtered = filtered.filter(visitor => {
+        const fullName = `${visitor.visitor.firstName} ${visitor.visitor.lastName}`.toLowerCase();
+        const mobile = visitor.visitor.mobile.toLowerCase();
+        
+        return fullName.includes(query) || mobile.includes(query);
+      });
+    }
+    
+    return filtered;
   }
 
   get isAllSelected(): boolean {
@@ -88,6 +111,20 @@ export class DashboardComponent {
 
     this.firstName = this.auth.getFirstName() ?? '';
     this.loadVisitors();
+    
+    // Setup search debouncing
+    this.searchSubject.pipe(
+      debounceTime(300),
+      takeUntil(this.destroy$)
+    ).subscribe(query => {
+      this.searchQuery = query;
+      this.cdr.detectChanges();
+    });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   loadVisitors() {
@@ -368,6 +405,37 @@ export class DashboardComponent {
   closeNameModal() {
     this.showNameModal = false;
     this.selectedVisitorName = '';
+  }
+
+  /**
+   * Handle search functionality with debouncing
+   * @param query - The search query string
+   */
+  onSearch(query: string) {
+    this.searchSubject.next(query);
+  }
+
+  /**
+   * Handle search icon click - trigger search with current input value
+   * @param inputElement - The search input element
+   */
+  onSearchIconClick(inputElement: HTMLInputElement) {
+    // Focus the input field
+    inputElement.focus();
+    
+    // If there's already text, trigger search
+    if (inputElement.value.trim()) {
+      this.onSearch(inputElement.value);
+    }
+  }
+
+  /**
+   * Clear search and show all visitors
+   */
+  clearSearch() {
+    this.searchQuery = '';
+    this.searchSubject.next('');
+    this.cdr.detectChanges();
   }
 
   /**
