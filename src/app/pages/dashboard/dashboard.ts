@@ -5,6 +5,7 @@ import { AuthService } from '../../common/auth.service';
 import { HttpService } from '../../common/http.service';
 import { NotificationService } from '../../common/notification.service';
 import { ToastNotificationComponent } from '../../common/toast-notification.component';
+import { BottomNavigationComponent } from '../../common/bottom-navigation';
 import { Visit, VisitStatus, RegistrationType, VisitPurpose } from './visit.interface';
 import * as jsQR from 'jsqr';
 import { Subject, debounceTime, takeUntil } from 'rxjs';
@@ -18,7 +19,7 @@ export enum FilterType {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, ToastNotificationComponent],
+  imports: [CommonModule, ToastNotificationComponent, BottomNavigationComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

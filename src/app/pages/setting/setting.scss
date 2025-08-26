@@ -4,6 +4,7 @@
   background: $page-background;
   min-height: 100vh;
   padding: 2rem;
+  padding-bottom: calc(2rem + 80px); // Add bottom padding for fixed navigation
 }
 
 .header {

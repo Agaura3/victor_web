@@ -1,0 +1,13 @@
+<nav class="bottom-navigation" *ngIf="isAuthenticated">
+  <div 
+    class="nav-item" 
+    *ngFor="let item of filteredNavigationItems" 
+    [class.active]="isActiveRoute(item.route)"
+    (click)="navigateTo(item.route)"
+    [title]="item.label">
+    <div class="nav-icon">
+      <img [src]="item.icon" [alt]="item.label" />
+    </div>
+    <div class="nav-label">{{ item.label }}</div>
+  </div>
+</nav>

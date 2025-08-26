@@ -5,6 +5,7 @@ import { HttpService } from '../../common/http.service';
 import { NotificationService } from '../../common/notification.service';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
+import { BottomNavigationComponent } from '../../common/bottom-navigation';
 
 interface UserDto {
   id: string;
@@ -26,7 +27,7 @@ interface UsersResponse {
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BottomNavigationComponent],
   templateUrl: './user.html',
   styleUrl: './user.scss'
 })

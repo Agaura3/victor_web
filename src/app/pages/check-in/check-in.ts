@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { HttpService } from '../../common/http.service';
 import { NotificationService } from '../../common/notification.service';
+import { BottomNavigationComponent } from '../../common/bottom-navigation';
 
 @Component({
   selector: 'app-check-in',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BottomNavigationComponent],
   templateUrl: './check-in.html',
   styleUrl: './check-in.scss'
 })

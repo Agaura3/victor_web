@@ -4,6 +4,7 @@
   background: $page-background;
   min-height: 100vh;
   padding: 2rem;
+  padding-bottom: calc(2rem + 80px); // Add bottom padding for fixed navigation
 }
 
 .header {
@@ -27,7 +28,13 @@
   }
 
   .center { display: flex; justify-content: center; .brand { height: 2.25rem; } }
-  .right { justify-self: end; text-align: right; .welcome { font-weight: 700; color: $lblue; } .small { margin-top: 0.25rem; padding: 0.25rem 0.75rem; font-size: 0.875rem; } }
+  .right { 
+    margin-top: 1.25rem;
+    justify-self: end; 
+    text-align: right; 
+    .welcome { font-weight: 600; color: $dblue; font-size: 1.375rem; line-height: normal; }
+    .small { margin-top: 0.5rem; padding: 0.5rem 1.5rem; font-style: normal; font-size: 1.125rem; border-radius: 24px; background: $dblue; font-weight: 600; line-height: normal; color: #fff; }
+  }
 }
 
 .toolbar {
@@ -48,7 +55,7 @@
     .icon-btn img { width: 1rem; height: 1rem; }
   }
 
-  .add { border-radius: 1.5rem; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.95rem; }
+  .add { border-radius: 1.5rem; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.95rem; color: $lbeige; }
 }
 
 .user-form {

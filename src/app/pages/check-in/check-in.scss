@@ -9,6 +9,7 @@
   overflow: hidden;
   z-index: 1;
   padding: 1.25rem 0;
+  padding-bottom: calc(1.25rem + 80px); // Add bottom padding for fixed navigation
 }
 
 

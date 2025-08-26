@@ -5,6 +5,7 @@ import { HttpService } from '../../common/http.service';
 import { NotificationService } from '../../common/notification.service';
 import { Router } from '@angular/router';
 import { AuthService } from '../../common/auth.service';
+import { BottomNavigationComponent } from '../../common/bottom-navigation';
 
 interface WifiSettingsDto {
   ssid: string;
@@ -14,7 +15,7 @@ interface WifiSettingsDto {
 @Component({
   selector: 'app-setting',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BottomNavigationComponent],
   templateUrl: './setting.html',
   styleUrl: './setting.scss'
 })

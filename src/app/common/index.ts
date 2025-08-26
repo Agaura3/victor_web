@@ -1,6 +1,7 @@
 // Common components
 export { authGuard } from './auth.guard';
 export { AuthService } from './auth.service';
+export { BottomNavigationComponent } from './bottom-navigation';
 export { VISIT_PURPOSES, getPurposeLabel } from './constants';
 export { HttpService } from './http.service';
 export { NotificationService } from './notification.service';

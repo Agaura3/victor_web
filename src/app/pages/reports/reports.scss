@@ -1,0 +1,66 @@
+@use '../../../styles/variables' as *;
+
+.reports-container {
+  background: $page-background;
+  min-height: 100vh;
+  padding: 2rem;
+  padding-bottom: calc(2rem + 80px); // Add bottom padding for fixed navigation
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: .5rem 0 2rem 0;
+
+  .left {
+    .greeting {
+      font-weight: 600;
+      color: $lblue;
+      font-size: 1.375rem;
+      text-transform: uppercase;
+      line-height: normal;
+    }
+    .datetime {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      color: #000;
+      opacity: 0.8;
+    }
+  }
+
+  .center {
+    display: flex;
+    justify-content: center;
+    .brand { height: 3.1rem; }
+  }
+
+  .right {
+    margin-top: 1.25rem;
+    justify-self: end;
+    text-align: right;
+    .welcome { font-weight: 600; color: $dblue; font-size: 1.375rem; line-height: normal; }
+    .small { margin-top: 0.5rem; padding: 0.5rem 1.5rem; font-style: normal; font-size: 1.125rem;border-radius: 24px; background: $dblue; font-weight: 600; line-height: normal; color: #fff; }
+  }
+}
+
+.content {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+
+  h2 {
+    color: $dblue;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #666;
+    font-size: 1.125rem;
+    margin: 0;
+  }
+}

@@ -28,6 +28,16 @@ export const routes: Routes = [
     data: { roles: [3] }
   },
   {
+    path: 'reports',
+    loadComponent: () => import('./pages/reports/reports').then(m => m.ReportsComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'audit-logs',
+    loadComponent: () => import('./pages/audit-logs/audit-logs').then(m => m.AuditLogsComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'setting',
     loadComponent: () => import('./pages/setting/setting').then(m => m.SettingComponent),
     canActivate: [authGuard]
