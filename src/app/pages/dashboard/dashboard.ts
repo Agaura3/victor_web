@@ -5,7 +5,7 @@ import { AuthService } from '../../common/auth.service';
 import { HttpService } from '../../common/http.service';
 import { NotificationService } from '../../common/notification.service';
 import { ToastNotificationComponent } from '../../common/toast-notification.component';
-import { Visitor, VisitStatus, RegistrationType, VisitPurpose } from './visitor.interface';
+import { Visit, VisitStatus, RegistrationType, VisitPurpose } from './visit.interface';
 import * as jsQR from 'jsqr';
 
 export enum FilterType {
@@ -30,7 +30,7 @@ export class DashboardComponent {
   private notificationService = inject(NotificationService);
   private cdr = inject(ChangeDetectorRef);
   firstName = '';
-  visitors: Visitor[] = [];
+  visitors: Visit[] = [];
   loading = false;
   error = '';
   selectedFilter: FilterType = FilterType.All;
@@ -49,7 +49,7 @@ export class DashboardComponent {
     return this.visitors.filter(v => v.status === VisitStatus.Completed).length;
   }
 
-  get filteredVisitors(): Visitor[] {
+  get filteredVisitors(): Visit[] {
     switch (this.selectedFilter) {
       case FilterType.CheckedIn:
         return this.visitors.filter(v => v.status === VisitStatus.CheckedIn);
@@ -94,7 +94,7 @@ export class DashboardComponent {
     this.loading = true;
     this.error = '';
     
-    this.http.get<Visitor[]>('/Visit/today').subscribe({
+    this.http.get<Visit[]>('/Visit/today').subscribe({
       next: (data) => {
         this.visitors = data;
         this.loading = false;
@@ -108,11 +108,11 @@ export class DashboardComponent {
     });
   }
 
-  getVisitorName(visitor: Visitor): string {
+  getVisitorName(visitor: Visit): string {
     return `${visitor.visitor.firstName} ${visitor.visitor.lastName}`;
   }
 
-  getTruncatedVisitorName(visitor: Visitor): string {
+  getTruncatedVisitorName(visitor: Visit): string {
     const fullName = this.getVisitorName(visitor);
     if (fullName.length > 15) {
       return fullName.substring(0, 12) + '...';
@@ -120,7 +120,7 @@ export class DashboardComponent {
     return fullName;
   }
 
-  getVisitorPurpose(visitor: Visitor): string {
+  getVisitorPurpose(visitor: Visit): string {
     switch (visitor.purpose) {
       case VisitPurpose.Meeting:
         return 'Meeting';
@@ -129,13 +129,13 @@ export class DashboardComponent {
       case VisitPurpose.Service:
         return 'Service';
       case VisitPurpose.Other:
-        return 'Other';
+        return visitor.otherPurposeOfVisit || 'Other';
       default:
         return 'Unknown';
     }
   }
 
-  getVisitorStatus(visitor: Visitor): string {
+  getVisitorStatus(visitor: Visit): string {
     switch (visitor.status) {
       case VisitStatus.Scheduled:
         return 'Scheduled';
@@ -152,7 +152,7 @@ export class DashboardComponent {
     }
   }
 
-  getRegistrationType(visitor: Visitor): string {
+  getRegistrationType(visitor: Visit): string {
     switch (visitor.registrationType) {
       case RegistrationType.DirectCheckIn:
         return 'Direct Check-in';
@@ -169,7 +169,7 @@ export class DashboardComponent {
     return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
   }
 
-  onCheckOut(visitor: Visitor) {
+  onCheckOut(visitor: Visit) {
     // Implement check out functionality
     console.log('Check out visitor:', visitor.id);
     // You can add API call here to update visitor status
@@ -180,7 +180,7 @@ export class DashboardComponent {
     }
   }
 
-  onCheckIn(visitor: Visitor) {
+  onCheckIn(visitor: Visit) {
     // Navigate to check-in page with visitor ID
     this.router.navigate(['/check-in', visitor.id]);
   }
@@ -357,7 +357,7 @@ export class DashboardComponent {
     }
   }
 
-  onNameClick(visitor: Visitor) {
+  onNameClick(visitor: Visit) {
     const fullName = this.getVisitorName(visitor);
     if (fullName.length > 15) {
       this.selectedVisitorName = fullName;

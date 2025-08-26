@@ -31,7 +31,7 @@ export interface VisitorDetails {
   updatedAt: string;
 }
 
-export interface Visitor {
+export interface Visit {
   id: string;
   visitorId: string;
   company: string;
@@ -44,9 +44,9 @@ export interface Visitor {
   bookedCheckOutTime: string | null;
   checkInTime: string | null;
   checkOutTime: string | null;
-  location: string | null;
+  role: string | null;
   notes: string | null;
-  meetingRoom: string | null;
+  otherPurposeOfVisit: string | null;
   durationMinutes: number;
   signature: string | null;
   qrCode: string;

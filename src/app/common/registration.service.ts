@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { VisitPurpose } from '../pages/dashboard/visitor.interface';
+import { VisitPurpose } from '../pages/dashboard/visit.interface';
 
 export interface RegistrationData {
   phoneNumber: string;

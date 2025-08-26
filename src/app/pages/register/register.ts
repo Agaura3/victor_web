@@ -8,7 +8,7 @@ import { NotificationService } from '../../common/notification.service';
 import { debounceTime, distinctUntilChanged, switchMap, catchError } from 'rxjs/operators';
 import { Subject, of } from 'rxjs';
 import { AuthService } from '../../common/auth.service';
-import { VisitPurpose } from '../dashboard/visitor.interface';
+import { VisitPurpose } from '../dashboard/visit.interface';
 import { VISIT_PURPOSES } from '../../common/constants';
 
 interface Visitor {

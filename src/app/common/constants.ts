@@ -1,4 +1,4 @@
-import { VisitPurpose } from '../pages/dashboard/visitor.interface';
+import { VisitPurpose } from '../pages/dashboard/visit.interface';
 
 export interface PurposeOption {
   label: string;

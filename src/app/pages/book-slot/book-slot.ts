@@ -5,7 +5,7 @@ import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { RegistrationService } from '../../common/registration.service';
 import { HttpService } from '../../common/http.service';
-import { VisitPurpose } from '../dashboard/visitor.interface';
+import { VisitPurpose } from '../dashboard/visit.interface';
 import { VISIT_PURPOSES } from '../../common/constants';
 
 interface VisitRequest {
