@@ -159,39 +159,43 @@ export class CheckInComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit() {
-    if (!this.signature) {
-      this.notificationService.error('Signature is required');
-      return;
-    }
-    
     if (!this.passNo.trim()) {
       this.notificationService.error('Pass No is required');
       return;
     }
 
     // Prepare data for submission
-    const checkInData = {
-      visitId: this.visitId,
-      signature: this.signature,
-      passNo: this.passNo,
-      checkInTime: new Date().toISOString()
+    const checkInData: { passNo: string; signature?: string } = {
+      passNo: this.passNo.trim()
     };
+
+    // Add signature if available (it's already in base64 format from canvas.toDataURL())
+    if (this.signature) {
+      // Extract base64 data from data URL (remove "data:image/png;base64," prefix)
+      const base64Signature = this.signature.split(',')[1];
+      checkInData.signature = base64Signature;
+    }
 
     // Submit check-in data
     this.submitCheckIn(checkInData);
   }
 
   private submitCheckIn(data: any) {
-    // TODO: Implement API call to submit check-in data
-    console.log('Submitting check-in data:', data);
+    const url = `/visit/${this.visitId}/checkin`;
     
-    // For now, show success message and redirect
-    this.notificationService.success('Check-in completed successfully!');
-    
-    // Redirect to dashboard or appropriate page
-    setTimeout(() => {
-      this.router.navigate(['/dashboard']);
-    }, 2000);
+    this.httpService.post(url, data).subscribe({
+      next: (response) => {
+        this.notificationService.success('Check-in completed successfully!');
+        
+        // Redirect to dashboard or appropriate page
+        setTimeout(() => {
+          this.router.navigate(['/dashboard']);
+        }, 1000);
+      },
+      error: (error) => {
+        this.notificationService.error('Check-in failed. Please try again.');
+      }
+    });
   }
 
   onCancel() {
