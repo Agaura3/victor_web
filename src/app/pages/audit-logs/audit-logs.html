@@ -1,0 +1,189 @@
+<div class="audit-logs-container">
+  <div class="header">
+    <div class="left">
+      <div class="greeting">{{ greeting }}</div>
+      <div class="datetime">{{ dateTime }}</div>
+    </div>
+    <div class="center">
+      <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery" class="brand" />
+    </div>
+    <div class="right">
+      <div class="welcome">Hi, {{ firstName || 'User' }}</div>
+      <button class="btn btn-secondary small" (click)="onLogout()">Log Out</button>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="section-header">
+      <h2>Audit Logs</h2>
+    </div>
+
+    <div class="filters-container">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="fromDate">From Date</label>
+          <input 
+            type="date" 
+            id="fromDate" 
+            name="fromDate" 
+            [(ngModel)]="filters.fromDate" 
+            [max]="filters.toDate || today"
+            class="filter-input" />
+        </div>
+        
+        <div class="filter-group">
+          <label for="toDate">To Date</label>
+          <input 
+            type="date" 
+            id="toDate" 
+            name="toDate" 
+            [(ngModel)]="filters.toDate" 
+            [min]="filters.fromDate"
+            [max]="today"
+            class="filter-input" />
+        </div>
+        
+        <div class="filter-group">
+          <label for="userId">User</label>
+          <select 
+            id="userId" 
+            name="userId" 
+            [(ngModel)]="filters.userId"
+            class="filter-input">
+            <option value="">All Users</option>
+            <option *ngFor="let user of users" [value]="user.id">
+              {{ user.firstName }} {{ user.lastName }} ({{ user.email }})
+            </option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label for="action">Action</label>
+          <select 
+            id="action" 
+            name="action" 
+            [(ngModel)]="filters.action"
+            class="filter-input">
+            <option *ngFor="let action of availableActions" [value]="action">
+              {{ action }}
+            </option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="filter-actions">
+        <button class="btn btn-primary" (click)="onFilterChange()">
+          Apply Filters
+        </button>
+        <button class="btn btn-secondary" (click)="clearFilters()">
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-spinner"></div>
+    <p>Loading audit logs...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error">
+    <div class="error-content">
+      <h3>Error Loading Audit Logs</h3>
+      <p>{{ error }}</p>
+      <button class="btn btn-primary" (click)="loadAuditLogs()">Retry</button>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="results-section" *ngIf="!loading && !error">
+    <div class="results-header">
+      <h3>Results ({{ totalItems }} logs found)</h3>
+    </div>
+
+    <!-- Audit Logs Table -->
+    <div class="table-container" *ngIf="auditLogs.length > 0">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Action</th>
+            <th>Entity Type</th>
+            <th>User ID</th>
+            <th>IP Address</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of paginatedLogs">
+            <td class="datetime-cell">
+              {{ formatDate(log.createdAt) }}
+            </td>
+            <td class="action-cell">
+              <span class="action-badge" [style.background-color]="getActionColor(log.action)">
+                {{ log.action }}
+              </span>
+            </td>
+            <td class="entity-cell">
+              {{ log.entityType }}
+            </td>
+            <td class="user-cell">
+              {{ log.userId | slice:0:8 }}...
+            </td>
+            <td class="ip-cell">
+              {{ log.ipAddress }}
+            </td>
+            <td class="details-cell">
+              <div class="details-content">
+                <div *ngIf="log.oldValues" class="old-values">
+                  <strong>Old:</strong> {{ formatJsonValues(log.oldValues) }}
+                </div>
+                <div *ngIf="log.newValues" class="new-values">
+                  <strong>New:</strong> {{ formatJsonValues(log.newValues) }}
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results" *ngIf="auditLogs.length === 0">
+      <div class="no-results-content">
+        <h3>No audit logs found</h3>
+        <p>No logs match your current filter criteria. Try adjusting the filters or date range.</p>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button 
+        class="btn btn-secondary" 
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)">
+        Previous
+      </button>
+      
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+      
+      <button 
+        class="btn btn-secondary" 
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<app-toast-notification></app-toast-notification>
+
+<!-- Bottom Navigation -->
+<app-bottom-navigation></app-bottom-navigation>
