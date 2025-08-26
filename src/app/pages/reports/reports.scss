@@ -44,23 +44,204 @@
   }
 }
 
-.content {
-  background: #fff;
-  border-radius: 0.75rem;
-  padding: 2rem;
-  text-align: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 
-  h2 {
+  .card {
+    background: #fff;
     color: $dblue;
-    font-size: 2rem;
-    font-weight: 600;
+    border: 1.5px solid $dblue;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .label { 
+      font-weight: 600; 
+      font-size: 1.125rem; 
+      margin-bottom: 0.5rem;
+    }
+    .value { 
+      font-weight: 700; 
+      font-size: 2.25rem; 
+      line-height: 1;
+    }
+
+    &.total {
+      border-color: $dblue;
+      background: linear-gradient(135deg, $dblue 0%, darken($dblue, 10%) 100%);
+      color: $lbeige;
+    }
+
+    &.today {
+      border-color: #28a745;
+      background: linear-gradient(135deg, #28a745 0%, darken(#28a745, 10%) 100%);
+      color: white;
+    }
+
+    &.week {
+      border-color: #17a2b8;
+      background: linear-gradient(135deg, #17a2b8 0%, darken(#17a2b8, 10%) 100%);
+      color: white;
+    }
+
+    &.month {
+      border-color: #6f42c1;
+      background: linear-gradient(135deg, #6f42c1 0%, darken(#6f42c1, 10%) 100%);
+      color: white;
+    }
+
+    &.checked-in {
+      border-color: #ffc107;
+      background: linear-gradient(135deg, #ffc107 0%, darken(#ffc107, 10%) 100%);
+      color: #212529;
+    }
+
+    &.completed {
+      border-color: #28a745;
+      background: linear-gradient(135deg, #28a745 0%, darken(#28a745, 10%) 100%);
+      color: white;
+    }
+
+    &.pending {
+      border-color: #fd7e14;
+      background: linear-gradient(135deg, #fd7e14 0%, darken(#fd7e14, 10%) 100%);
+      color: white;
+    }
+
+    &.overdue {
+      border-color: #dc3545;
+      background: linear-gradient(135deg, #dc3545 0%, darken(#dc3545, 10%) 100%);
+      color: white;
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid $dblue;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
     margin-bottom: 1rem;
   }
-
+  
   p {
-    color: #666;
+    color: $dblue;
     font-size: 1.125rem;
+    font-weight: 600;
     margin: 0;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  
+  .error-content {
+    text-align: center;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid #dc3545;
+    
+    h3 {
+      color: #dc3545;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 1rem 0;
+    }
+    
+    p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.5;
+    }
+    
+    .btn-primary {
+      background: $dblue;
+      color: $lbeige;
+      border: 1px solid $lbeige;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background: darken($dblue, 10%);
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    
+    .card {
+      padding: 0.75rem 1rem;
+      
+      .label {
+        font-size: 1rem;
+      }
+      
+      .value {
+        font-size: 1.875rem;
+      }
+    }
+  }
+  
+  .reports-container {
+    padding: 1rem;
+    padding-bottom: calc(1rem + 80px);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+    
+    .card {
+      .label {
+        font-size: 0.875rem;
+      }
+      
+      .value {
+        font-size: 1.5rem;
+      }
+    }
   }
 }
