@@ -55,39 +55,21 @@ export class ReportsComponent implements OnInit {
   
   availableReports: ReportConfig[] = [
     {
+      name: 'Visit Data Download',
+      apiEndpoint: '/visit/filter',
+      description: 'Download entire visit and and visitor data for the selected date range',
+      buttonText: 'Download CSV'
+    },
+    {
       name: 'Visit Trends',
       apiEndpoint: '/reporting/visit-trends',
       description: 'Comprehensive visit trend for each date for the selected date range',
       buttonText: 'Download CSV'
     },
     {
-      name: 'Visit Summary Report',
-      apiEndpoint: '/reporting/visit-summary',
-      description: 'Summary of all visits with duration, status, and completion rates',
-      buttonText: 'Download CSV'
-    },
-    {
-      name: 'Check-in/Check-out Report',
-      apiEndpoint: '/reporting/checkin-checkout',
-      description: 'Detailed timeline of visitor check-ins and check-outs',
-      buttonText: 'Download CSV'
-    },
-    {
-      name: 'Purpose Analysis Report',
-      apiEndpoint: '/reporting/purpose-analysis',
-      description: 'Analysis of visit purposes and meeting outcomes',
-      buttonText: 'Download CSV'
-    },
-    {
-      name: 'Overdue Visits Report',
-      apiEndpoint: '/reporting/overdue-visits',
-      description: 'List of overdue visits with escalation details',
-      buttonText: 'Download CSV'
-    },
-    {
-      name: 'Daily Activity Report',
-      apiEndpoint: '/reporting/daily-activity',
-      description: 'Daily visitor activity summary and trends',
+      name: 'Visitor Trends',
+      apiEndpoint: '/reporting/visitor-stats',
+      description: 'Summary of all visitors with visit count and completion rates',
       buttonText: 'Download CSV'
     }
   ];
@@ -157,20 +139,55 @@ export class ReportsComponent implements OnInit {
     }
 
     this.downloadingReports.push(report.apiEndpoint);
+    this.cdr.detectChanges();
     
-    const params = `?startDate=${this.startDate}&endDate=${this.endDate}`;
+    const params = `?fromDate=${this.startDate}&toDate=${this.endDate}`;
     const url = `${report.apiEndpoint}${params}`;
     
-    this.http.getBlob(url).subscribe({
-      next: (blob) => {
-        this.createAndDownloadFile(blob, `${report.name.replace(/\s+/g, '_')}_${this.startDate}_to_${this.endDate}.csv`);
+    this.http.get<any[]>(url).subscribe({
+      next: (data) => {
+        const csvContent = this.convertToCSV(data);
+        this.createAndDownloadFile(this.createCSVBlob(csvContent), `${report.name.replace(/\s+/g, '_')}_${this.startDate}_to_${this.endDate}.csv`);
         this.downloadingReports = this.downloadingReports.filter(r => r !== report.apiEndpoint);
+        this.cdr.detectChanges();
       },
       error: (err) => {
         this.downloadingReports = this.downloadingReports.filter(r => r !== report.apiEndpoint);
+        this.cdr.detectChanges();
         // You could add toast notification here for error
       }
     });
+  }
+
+  private convertToCSV(data: any[]): string {
+    if (!data || data.length === 0) {
+      return '';
+    }
+
+    // Get headers from the first object
+    const headers = Object.keys(data[0]);
+    
+    // Create CSV header row
+    const csvHeader = headers.join(',');
+    
+    // Create CSV data rows
+    const csvRows = data.map(item => {
+      return headers.map(header => {
+        const value = item[header];
+        // Handle values that need quotes (strings with commas, quotes, or newlines)
+        if (typeof value === 'string' && (value.includes(',') || value.includes('"') || value.includes('\n'))) {
+          return `"${value.replace(/"/g, '""')}"`;
+        }
+        return value;
+      }).join(',');
+    });
+    
+    // Combine header and data rows
+    return [csvHeader, ...csvRows].join('\n');
+  }
+
+  private createCSVBlob(csvContent: string): Blob {
+    return new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   }
 
   private createAndDownloadFile(blob: Blob, filename: string) {
