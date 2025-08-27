@@ -3,7 +3,7 @@
 .reports-container {
   background: $page-background;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 0 2rem;
   padding-bottom: calc(2rem + 80px); // Add bottom padding for fixed navigation
 }
 
@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin: .5rem 0 2rem 0;
+  margin: 0 0 1rem 0;
 
   .left {
     .greeting {
@@ -84,7 +84,7 @@
 .reports-section {
   background: #fff;
   border-radius: 0.75rem;
-  padding: 2.5rem;
+  padding: 1rem;
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
   border: 1px solid #e0e0e0;
   margin-top: 2rem;

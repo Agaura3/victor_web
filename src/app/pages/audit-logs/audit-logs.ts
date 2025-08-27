@@ -88,17 +88,21 @@ export class AuditLogsComponent implements OnInit {
   totalItems = 0;
   
   // Today's date for date input constraints
-  today: string = new Date().toISOString().split('T')[0];
+  today: string = '';
 
   ngOnInit() {
     this.updateDateTime();
     this.firstName = this.auth.getFirstName() ?? '';
     
-    // Set default date range to last 7 days
+    // Set default date range to last 7 days using local dates
+    const today = new Date();
     const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    this.filters.fromDate = sevenDaysAgo.toISOString().split('T')[0];
-    this.filters.toDate = new Date().toISOString().split('T')[0];
+    sevenDaysAgo.setDate(today.getDate() - 7);
+    
+    // Format dates as YYYY-MM-DD in local timezone
+    this.filters.fromDate = this.formatLocalDate(sevenDaysAgo);
+    this.filters.toDate = this.formatLocalDate(today);
+    this.today = this.formatLocalDate(today);
     
     // Load users for dropdown
     this.fetchUsers();
@@ -121,6 +125,9 @@ export class AuditLogsComponent implements OnInit {
 
     this.dateTime = now.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: '2-digit' }) +
       ' | ' + now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
+    
+    // Update today's date for date picker constraints
+    this.today = this.formatLocalDate(now);
   }
 
   loadAuditLogs() {
@@ -184,12 +191,13 @@ export class AuditLogsComponent implements OnInit {
   }
 
   clearFilters() {
+    const today = new Date();
     const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    sevenDaysAgo.setDate(today.getDate() - 7);
     
     this.filters = {
-      fromDate: sevenDaysAgo.toISOString().split('T')[0],
-      toDate: new Date().toISOString().split('T')[0],
+      fromDate: this.formatLocalDate(sevenDaysAgo),
+      toDate: this.formatLocalDate(today),
       userId: '',
       action: 'All'
     };
@@ -215,6 +223,14 @@ export class AuditLogsComponent implements OnInit {
   }
 
   // Utility methods
+  getUserName(userId: string): string {
+    const user = this.users.find(u => u.id === userId);
+    if (user) {
+      return `${user.firstName} ${user.lastName}`;
+    }
+    return userId; // Fallback to userId if user not found
+  }
+
   formatDate(dateString: string): string {
     try {
       const date = new Date(dateString);
@@ -274,5 +290,12 @@ export class AuditLogsComponent implements OnInit {
         console.error('Failed to load users:', err);
       }
     });
+  }
+
+  private formatLocalDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }
