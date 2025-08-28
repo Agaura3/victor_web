@@ -5,6 +5,7 @@ import { LoginComponent } from './pages/login/login';
 import { ForgotPasswordComponent } from './pages/forgot-password';
 import { BookSlotComponent } from './pages/book-slot/book-slot';
 import { CheckInComponent } from './pages/check-in/check-in';
+import { CheckOutComponent } from './pages/check-out/check-out';
 import { authGuard } from './common/auth.guard';
 import { roleGuard } from './common/role.guard';
 
@@ -53,6 +54,11 @@ export const routes: Routes = [
   {
     path: 'check-in/:visitId',
     component: CheckInComponent,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'check-out/:visitId',
+    component: CheckOutComponent,
     canActivate: [authGuard]
   },
 ];

@@ -1,0 +1,62 @@
+<div class="check-out-detail-container">
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="logo-section">
+          <img src="assets/full-logo.svg" alt="Infiniti Fine Jewellery Logo" class="logo" />
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 form-container-centered">
+        <form (ngSubmit)="onSubmit()" autocomplete="off" class="check-out-form">
+          <div class="duration-section">
+            <label class="form-label">Duration</label>
+            <div class="row justify-content-center">
+              <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                <div class="slot-selectors">
+                                  <div class="selector date-selector" (click)="triggerFromDatePicker()">
+                  <span class="icon">📅 <b>{{ formatFromDate }}</b></span>
+                  <img src="assets/arraw-button-up.png" alt="dropdown arrow" class="dropdown-arrow" />
+                  <input
+                    #fromDateInput
+                    type="date"
+                    [(ngModel)]="fromDate"
+                    name="fromDate"
+                    required
+                    class="date-input"
+                    autocomplete="off"
+                  />
+                </div>
+                  
+                  <div class="selector date-selector" (click)="triggerToDatePicker()">
+                    <span class="icon">📅 <b>{{ formatToDate }}</b></span>
+                    <img src="assets/arraw-button-up.png" alt="dropdown arrow" class="dropdown-arrow" />
+                    <input
+                      #toDateInput
+                      type="date"
+                      [(ngModel)]="toDate"
+                      name="toDate"
+                      required
+                      class="date-input"
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="cancel-btn btn" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="submit-btn btn btn-primary">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<app-bottom-navigation></app-bottom-navigation>

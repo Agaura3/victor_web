@@ -215,24 +215,31 @@ export class DashboardComponent implements OnDestroy {
       return;
     }
 
-    this.loading = true;
-    
-    // Call checkout API
-    this.http.post<any>(`/Visit/${visitor.id}/checkout`, {}).subscribe({
-      next: (response) => {
-        // Update the visit status to Completed
-        visitor.status = VisitStatus.Completed;
-        visitor.checkOutTime = new Date().toISOString();
-        
-        this.notificationService.success('Visitor checked out successfully');
-        this.loading = false;
-        this.cdr.detectChanges();
-      },
-      error: (error) => {
-        this.notificationService.error('Failed to check out visitor. Please try again.');
-        this.loading = false;
-      }
-    });
+    // Check if visitor purpose is Service - only Service visitors go to check-out page
+    if (visitor.purpose === VisitPurpose.Service) {
+      // Navigate to check-out page for Service visitors
+      this.router.navigate(['/check-out', visitor.id]);
+    } else {
+      // For non-Service visitors, perform immediate checkout
+      this.loading = true;
+      
+      // Call checkout API
+      this.http.post<any>(`/Visit/${visitor.id}/checkout`, {}).subscribe({
+        next: (response) => {
+          // Update the visit status to Completed
+          visitor.status = VisitStatus.Completed;
+          visitor.checkOutTime = new Date().toISOString();
+          
+          this.notificationService.success('Visitor checked out successfully');
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: (error) => {
+          this.notificationService.error('Failed to check out visitor. Please try again.');
+          this.loading = false;
+        }
+      });
+    }
   }
 
   onCheckIn(visitor: Visit) {

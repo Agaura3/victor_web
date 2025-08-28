@@ -1,0 +1,281 @@
+@use '../../../styles/variables' as *;
+
+.check-out-detail-container {
+  min-height: 100vh;
+  background: $page-background;
+  color: #002b5c;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+  padding: 1.25rem 0;
+  padding-bottom: calc(1.25rem + 80px); // Add bottom padding for fixed navigation
+}
+
+/* Center form container */
+.form-container-centered {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.check-out-form {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+  
+  @media (max-width: 575px) {
+    gap: 1rem;
+    padding: 0 0.8rem;
+  }
+}
+
+.form-label {
+  color: #000;
+  font-size: 25px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: normal;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  
+  @media (max-width: 575px) {
+    font-size: 18px;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Duration Section */
+.duration-section {
+  margin-bottom: 1rem;
+}
+
+.slot-selectors {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+  justify-content: center;
+  
+  @media (max-width: 575px) {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #003366;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: $dblue;
+  flex: 1;
+  justify-content: center;
+  min-width: 265px;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 20px;
+    padding: 8px 16px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 18px;
+    padding: 8px 14px;
+    width: 155px;
+  }
+  
+  &:hover {
+    background: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+}
+
+/* Ensure labels behave like divs */
+label.selector {
+  margin: 0;
+  text-decoration: none;
+}
+
+.selector .icon {
+  font-size: 22px;
+  
+  @media (min-width: 576px) and (max-width: 767px) {
+    font-size: 20px;
+  }
+  
+  @media (max-width: 575px) {
+    font-size: 18px;
+  }
+}
+
+.date-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+  
+  /* iOS Safari specific styles */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* Ensure it's clickable on iOS */
+  font-size: 16px; /* Prevents zoom on iOS */
+  
+  /* Make sure the input is accessible */
+  pointer-events: auto;
+  
+  /* Additional mobile optimizations */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  
+  /* Ensure proper sizing on mobile */
+  min-height: 44px; /* iOS minimum touch target */
+  min-width: 44px;
+  
+  /* Ensure the input is properly positioned and accessible */
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.date-selector {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  overflow: hidden;
+}
+
+
+
+.dropdown-arrow {
+  margin-left: 10px;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  vertical-align: middle;
+  
+  @media (max-width: 575px) {
+    margin-left: 23px;
+  }
+}
+
+.date-label {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+  
+  @media (max-width: 575px) {
+    font-size: 0.8rem;
+  }
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+  
+  @media (max-width: 575px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.cancel-btn {
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  padding: 0.75rem 2rem;
+  border-radius: 74px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+  }
+  
+  @media (max-width: 575px) {
+    padding: 0.625rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+.submit-btn {
+  background: $dblue;
+  border: none;
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 74px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: #003366;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 51, 102, 0.3);
+  }
+  
+  @media (max-width: 575px) {
+    padding: 0.625rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Logo Section */
+.logo-section {
+  text-align: center;
+  margin-bottom: 2rem;
+  
+  .logo {
+    max-width: 200px;
+    height: auto;
+    
+    @media (max-width: 575px) {
+      max-width: 150px;
+    }
+  }
+}
+
+/* Button Base Styles */
+.btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 575px) {
+  .check-out-detail-container {
+    padding: 1rem 0;
+  }
+}
