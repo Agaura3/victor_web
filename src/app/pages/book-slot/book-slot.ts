@@ -181,8 +181,15 @@ export class BookSlotComponent {
       next: (response: VisitResponse) => {
         console.log('Visit booking successful:', response);
         this.isBooking = false;
-        // Navigate to load-qr page with visitId
-        this.router.navigate(['/load-qr', response.visitId]);
+        
+        // Navigate based on RegistrationType
+        if (requestData.RegistrationType === 1) {
+          // User is logged-in, navigate to check-in page with visitId
+          this.router.navigate(['/check-in', response.visitId]);
+        } else {
+          // Default case: navigate to load-qr page with visitId
+          this.router.navigate(['/load-qr', response.visitId]);
+        }
       },
       error: (error: any) => {
         console.error('Visit booking failed:', error);
