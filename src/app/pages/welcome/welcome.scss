@@ -35,26 +35,21 @@
   
   .greeting {
     font-weight: 500;
-    font-size: 25px;
+    font-size: 1.563rem;
     letter-spacing: 1.25px;
     color: $dbeige;
     margin-bottom: 0.6rem;
     
     @media (max-width: 575px) {
-      font-size: 20px;      
       letter-spacing: 1px;
     }
   }
   .datetime {
     font-weight: 100;
-    font-size: 24px;
+    font-size: 1.5rem;
     letter-spacing: 0;
     color: #fff;
     opacity: 1;
-    
-    @media (max-width: 575px) {
-      font-size: 18px;
-    }
   }
 }
 
@@ -62,46 +57,46 @@
   margin-top: 9vh;
   
   .logo {
-    width: 505px;
+    width: 31.563rem;
     background-repeat: no-repeat;
 
     @media (min-width: 576px) and (max-width: 767px) {
-      max-width: 320px;
+      max-width: 20rem;
     }
     
     @media (max-width: 575px) {
-      max-width: 280px;
+      max-width: 17.5rem;
     }
   }
 }
 
 .welcome {
   margin-top: 1vh;
-  font-size: 56px;
+  font-size: 3.5rem;
   font-weight: 400;
   line-height: normal;
   color: #fff;
   
   @media (min-width: 576px) and (max-width: 767px) {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
   
   @media (max-width: 575px) {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   
   .brand-highlight {
     color: $lbeige;
-    font-size: 55px;
+    font-size: 3.438rem;
     letter-spacing: 2.75px;
     
     @media (min-width: 576px) and (max-width: 767px) {
-      font-size: 39px;
+      font-size: 2.438rem;
       letter-spacing: 1.95px;
     }
     
     @media (max-width: 575px) {
-      font-size: 28px;
+      font-size: 1.75rem;
       letter-spacing: 1.55px;
     }
   }
@@ -113,29 +108,29 @@
   border: none;
   border-radius: 40px;
   padding: 0.7rem 1.8rem;
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 600;
   line-height: normal;
   margin-top: 6vh;
-  width: 368px;
+  width: 23rem;
   height: 74px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   transition: background 0.2s;
   
   @media (min-width: 576px) and (max-width: 767px) {
-    font-size: 30px;
+    font-size: 1.875rem;
     letter-spacing: 1.5px;
     height: 64px;
     padding: 0.6rem 1.5rem;
   }
   
   @media (max-width: 575px) {
-    font-size: 25px;
+    font-size: 1.563rem;
     letter-spacing: 1.3px;
     height: 56px;
     padding: 0.5rem 1.5rem;
     border-radius: 30px;
-    width: 268px;
+    width: 16.75rem;
   }
   
   &:hover {
