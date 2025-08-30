@@ -2,7 +2,8 @@
 @use 'sass:color';
 
 .welcome-container {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   background: $dblue;
   color: $lbeige;
   display: flex;
@@ -11,7 +12,19 @@
   text-align: center;
   overflow: hidden;
   z-index: 1;
-  padding: 0;
+  padding: 2rem 0 3rem 0;
+  
+  @media (min-height: 801px) and (min-width: 768px) {
+    padding: 2rem 0 3rem 0;
+  }
+  
+  @media (max-height: 800px) and (min-width: 768px) {
+    padding: 1rem 0 2rem 0;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    padding: 0.5rem 0 1.5rem 0;
+  }
 }
 
 .welcome-header {
@@ -33,6 +46,14 @@
     text-align: center;
   }
   
+  @media (max-height: 800px) and (min-width: 768px) {
+    margin-top: 2vh;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    margin-top: 1vh;
+  }
+  
   .greeting {
     font-weight: 500;
     font-size: 1.563rem;
@@ -43,6 +64,11 @@
     @media (max-width: 575px) {
       letter-spacing: 1px;
     }
+    
+    @media (max-height: 600px) {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
   }
   .datetime {
     font-weight: 100;
@@ -50,11 +76,23 @@
     letter-spacing: 0;
     color: #fff;
     opacity: 1;
+    
+    @media (max-height: 600px) {
+      font-size: 1.25rem;
+    }
   }
 }
 
 .logo-section {
   margin-top: 9vh;
+  
+  @media (max-height: 800px) and (min-width: 768px) {
+    margin-top: 4vh;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    margin-top: 2vh;
+  }
   
   .logo {
     width: 31.563rem;
@@ -66,6 +104,10 @@
     
     @media (max-width: 575px) {
       max-width: 17.5rem;
+    }
+    
+    @media (max-height: 600px) {
+      max-width: 15rem;
     }
   }
 }
@@ -85,6 +127,16 @@
     font-size: 1.875rem;
   }
   
+  @media (max-height: 800px) and (min-width: 768px) {
+    font-size: 2.5rem;
+    margin-top: 0.5vh;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    font-size: 2rem;
+    margin-top: 0.25vh;
+  }
+  
   .brand-highlight {
     color: $lbeige;
     font-size: 3.438rem;
@@ -98,6 +150,16 @@
     @media (max-width: 575px) {
       font-size: 1.75rem;
       letter-spacing: 1.55px;
+    }
+    
+    @media (max-height: 800px) and (min-width: 768px) {
+      font-size: 2.438rem;
+      letter-spacing: 1.95px;
+    }
+    
+    @media (max-height: 600px) and (min-width: 768px) {
+      font-size: 2rem;
+      letter-spacing: 1.5px;
     }
   }
 }
@@ -133,9 +195,40 @@
     width: 16.75rem;
   }
   
+  @media (max-height: 800px) and (min-width: 768px) {
+    margin-top: 3vh;
+    font-size: 1.875rem;
+    height: 64px;
+    padding: 0.6rem 1.5rem;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    margin-top: 2vh;
+    font-size: 1.563rem;
+    height: 56px;
+    padding: 0.5rem 1.5rem;
+    width: 20rem;
+  }
+  
   &:hover {
     background: color.adjust($lbeige, $lightness: -5%);
     transform: translateY(-1px);
+  }
+}
+
+.button-container {
+  margin-bottom: 2rem;
+  
+  @media (min-height: 801px) and (min-width: 768px) {
+    margin-bottom: 2rem;
+  }
+  
+  @media (max-height: 800px) and (min-width: 768px) {
+    margin-bottom: 1.5rem;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    margin-bottom: 1rem;
   }
 }
 
@@ -158,5 +251,13 @@
   
   @media (max-width: 575px) {
     bottom: -60%;
+  }
+  
+  @media (max-height: 800px) and (min-width: 768px) {
+    bottom: -50%;
+  }
+  
+  @media (max-height: 600px) and (min-width: 768px) {
+    bottom: -40%;
   }
 }
