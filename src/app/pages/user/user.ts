@@ -142,9 +142,20 @@ export class UserComponent {
     this.http.put<any>(`/User/${userId}`, body as any).subscribe({
       next: () => {
         this.notify.success('User updated');
+        
+        // Update the user in the local array instead of refetching
+        const userIndex = this.users.findIndex(user => user.id === userId);
+        if (userIndex !== -1) {
+          this.users[userIndex] = {
+            ...this.users[userIndex],
+            firstName: body.firstName,
+            lastName: body.lastName,
+            role: body.role
+          };
+        }
+        
         this.cancelEdit();
         this.cdr.detectChanges();
-        this.fetchUsers();
       },
       error: (err) => this.notify.error(this.getErrorMessage(err, 'Failed to update user'))
     });
@@ -163,15 +174,30 @@ export class UserComponent {
       return;
     }
     this.http.post<any>('/User', body).subscribe({
-      next: () => {
+      next: (res) => {
         this.notify.success('User created');
+        
+        // Add the new user to the local array instead of refetching
+        if (res && res.id) {
+          const newUser: UserDto = {
+            id: res.id,
+            firstName: body.firstName,
+            lastName: body.lastName,
+            email: body.email,
+            role: body.role,
+            isActive: true
+          };
+          this.users = [...this.users, newUser];
+        }
+        
+        // Reset form and close modal
         this.newFirstName = '';
         this.newLastName = '';
         this.newEmail = '';
         this.newPassword = '';
         this.newRole = 1;
         this.isCreateModalOpen = false;
-        this.fetchUsers();
+        
         this.cdr.detectChanges();
       },
       error: (err) => this.notify.error(this.getErrorMessage(err, 'Failed to create user'))
@@ -182,7 +208,9 @@ export class UserComponent {
     this.http.delete<any>(`/User/${userId}`).subscribe({
       next: () => {
         this.notify.success('User deleted');
-        this.fetchUsers();
+        // Remove user from local array instead of refetching
+        this.users = this.users.filter(user => user.id !== userId);
+        this.cdr.detectChanges();
       },
       error: (err) => this.notify.error(this.getErrorMessage(err, 'Failed to delete user'))
     });

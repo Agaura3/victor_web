@@ -34,7 +34,6 @@
             <th>Last Name</th>
             <th>Email</th>
             <th>Role</th>
-            <th>Active</th>
             <th class="actions-col">Actions</th>
           </tr>
         </thead>
@@ -48,18 +47,15 @@
               <span *ngIf="u.role === 2">ITAdmin</span>
               <span *ngIf="u.role === 3">SuperAdmin</span>
             </td>
-            <td>{{ u.isActive ? 'Yes' : 'No' }}</td>
             <td class="actions">
               <button class="btn icon edit" title="Edit" (click)="openEditModal(u)">
-                <span class="icon">✎</span>
+                <img src="assets/edit.svg" alt="Edit" class="icon-svg">
               </button>
               <button class="btn icon edit" title="Change Password" (click)="openChangePasswordModal(u)">
-                <span class="icon">🔒</span>
+                <img src="assets/lock.svg" alt="Change Password" class="icon-svg">
               </button>
               <button class="btn icon delete" title="Delete" (click)="deleteUser(u.id)">
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M9 3h6a1 1 0 0 1 1 1v1h4v2h-1v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7H4V5h4V4a1 1 0 0 1 1-1zm1 2h4V5h-4V5zM7 7v12h10V7H7zm3 2h2v8h-2V9zm4 0h2v8h-2V9z" />
-                </svg>
+                <img src="assets/bin.svg" alt="Delete" class="icon-svg">
               </button>
             </td>
           </tr>
