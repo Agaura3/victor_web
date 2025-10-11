@@ -75,7 +75,17 @@
 
   <div class="list">
     <div class="row-item" *ngFor="let visitor of filteredVisitors">
-      <div class="avatar"><img src="assets/usercircle.svg" alt="avatar" /></div>
+      <div class="avatar" 
+           [class.clickable]="visitor.visitor.photoUrl"
+           (click)="visitor.visitor.photoUrl && onPhotoClick(visitor)">
+        <img *ngIf="!visitor.visitor.photoUrl || visitor.visitor.photoUrl === ''" 
+             src="assets/usercircle.svg" 
+             alt="avatar" />
+        <img *ngIf="visitor.visitor.photoUrl && visitor.visitor.photoUrl !== ''" 
+             [src]="visitor.visitor.photoUrl" 
+             alt="Visitor Photo" 
+             class="visitor-photo" />
+      </div>
       <div class="name-section">
         <div class="name" 
              [title]="getVisitorName(visitor)"
@@ -138,6 +148,14 @@
     <div class="modal-body">
       <p class="full-name">{{ selectedVisitorName }}</p>
     </div>
+  </div>
+</div>
+
+<!-- Photo Modal -->
+<div class="photo-modal" *ngIf="showPhotoModal" (click)="closePhotoModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closePhotoModal()">&times;</button>
+    <img [src]="selectedPhotoUrl" alt="Visitor Photo" class="modal-photo" />
   </div>
 </div>
 

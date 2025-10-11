@@ -39,6 +39,8 @@ export class DashboardComponent implements OnDestroy {
   selectedFilter: FilterType = FilterType.All;
   showNameModal = false;
   selectedVisitorName = '';
+  showPhotoModal = false;
+  selectedPhotoUrl = '';
   searchQuery = ''; // Add search query property
   private searchSubject = new Subject<string>();
 
@@ -430,6 +432,18 @@ export class DashboardComponent implements OnDestroy {
   closeNameModal() {
     this.showNameModal = false;
     this.selectedVisitorName = '';
+  }
+
+  onPhotoClick(visitor: Visit) {
+    if (visitor.visitor.photoUrl) {
+      this.selectedPhotoUrl = visitor.visitor.photoUrl;
+      this.showPhotoModal = true;
+    }
+  }
+
+  closePhotoModal() {
+    this.showPhotoModal = false;
+    this.selectedPhotoUrl = '';
   }
 
   /**
