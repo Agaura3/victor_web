@@ -39,8 +39,8 @@
           </div>
 
           <label class="form-label">Email
-            <input type="email" [(ngModel)]="email" name="email" placeholder="Type Here" required
-              class="form-control" />
+            <input type="email" [(ngModel)]="email" name="email" placeholder="Type Here" 
+              [required]="!isAuthenticatedFlow" class="form-control" />
           </label>
           <label class="form-label">Company/Location
             <input type="text" [(ngModel)]="company" name="company" placeholder="Type Here" class="form-control" />

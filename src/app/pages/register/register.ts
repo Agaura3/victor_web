@@ -322,9 +322,13 @@ export class RegisterComponent implements OnDestroy {
     const requiredFields = [
       { field: 'phoneNumber', value: this.phoneNumber, label: 'Phone Number' },
       { field: 'firstName', value: this.firstName, label: 'First Name' },
-      { field: 'lastName', value: this.lastName, label: 'Last Name' },
-      { field: 'email', value: this.email, label: 'Email' }
+      { field: 'lastName', value: this.lastName, label: 'Last Name' }
     ];
+
+    // Only require email when user is not logged in
+    if (!this.isAuthenticatedFlow) {
+      requiredFields.push({ field: 'email', value: this.email, label: 'Email' });
+    }
 
     const missingFields = requiredFields.filter(field => {
       const value = String(field.value || '');
@@ -353,11 +357,13 @@ export class RegisterComponent implements OnDestroy {
       return;
     }
 
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(this.email)) {
-      this.notificationService.error('Please enter a valid email address');
-      return;
+    // Validate email format only when email is required (not authenticated flow)
+    if (!this.isAuthenticatedFlow) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(this.email)) {
+        this.notificationService.error('Please enter a valid email address');
+        return;
+      }
     }
 
     // Save registration data before navigating
@@ -365,7 +371,9 @@ export class RegisterComponent implements OnDestroy {
       phoneNumber: phoneNumberStr,
       firstName: this.firstName,
       lastName: this.lastName,
-      email: this.email,
+      email: this.isAuthenticatedFlow && (!this.email || this.email.trim() === '') 
+        ? 'contact@infinitifj.com' 
+        : this.email,
       company: this.company,
       registrationType: this.isAuthenticatedFlow ? 1 : 2,
       personToMeet: this.personToMeet,
